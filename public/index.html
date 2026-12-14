@@ -22,6 +22,7 @@
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-padding-top:72px;accent-color:var(--gold)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
+html{scrollbar-color:var(--line) var(--bg)}
 ::selection{background:var(--gold);color:var(--on)}
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--gold)}
 button{font:inherit;color:inherit}
@@ -54,10 +55,12 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .hero .lede{font-size:clamp(18px,1.6vw,21px);max-width:36ch;margin-top:22px;color:var(--soft)}
 .hero .lede b{color:var(--ink);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,4vw,44px);margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
-.stats div{display:grid}
-.stats b{font:900 clamp(30px,3.4vw,40px)/1 var(--fd)}
-.stats span{font-size:14px;color:var(--soft);margin-top:6px}
+.eco{list-style:none;margin:44px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 4px}
+.eco button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 10px;border:0;border-radius:999px;background:none;font-size:15px;cursor:pointer}
+.eco button:hover{background:var(--tint)}
+.eco i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.eco i.o{background:none;box-shadow:inset 0 0 0 2px var(--c)}
+.eco b{font-weight:600}.eco span{color:var(--soft)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 
 /* cube */
@@ -207,7 +210,7 @@ footer .sp{margin-left:auto}
 .links a,.links span{display:block;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-decoration:none;min-height:44px}
 .links a:hover{border-color:var(--c)}
 .links b{display:block;font-size:15px}.links small{display:block;font-size:13px;color:var(--soft)}
-.links span{opacity:.7}
+.links span{border-style:dashed}
 .nx{display:flex;justify-content:space-between;gap:12px;padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);flex:none}
 .nx button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
@@ -242,14 +245,10 @@ footer .sp{margin-left:auto}
     <h1>Small apps that share one account</h1>
     <p class="lede">OneCubeStudio is a one-person studio in Baku building <b>OneCube</b>, a set of small apps for music, chat, notes and play. Sign in once and your profile, friends and inbox come with you into every app.</p>
     <div class="cta"><a class="btn g" href="#apps">See the apps</a><a class="btn" href="#account">How OneCube works</a></div>
-    <div class="stats">
-      <div><b>1</b><span>account for every app</span></div>
-      <div><b id="nApps">4</b><span>apps in the plan</span></div>
-      <div><b>1</b><span>friends list everywhere</span></div>
-    </div>
+    <ul class="eco" id="eco" aria-label="Where each app stands"></ul>
   </div>
   <div class="stage">
-    <div class="scene" id="scene" aria-label="A three by three puzzle cube with one app on each face. Swipe a row to twist it, drag the background to turn the cube, or tap a color to read about that app.">
+    <div class="scene" id="scene" role="group" aria-roledescription="puzzle cube" aria-label="A three by three puzzle cube with one app on each face. Swipe a row to twist it, drag the background to turn the cube, or tap a color to read about that app.">
       <div class="floor"></div>
       <div class="cube" id="cube"></div>
     </div>
@@ -317,7 +316,7 @@ footer .sp{margin-left:auto}
 <footer><div class="wrap"><span>© 2026 OneCubeStudio · Baku</span><a href="#apps">Apps</a><a href="https://samirabilhasanli.cv">Samir Abilhasanli</a><a class="sp" href="#top">Back to top</a></div></footer>
 
 <div class="veil" id="veil"></div>
-<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true" inert>
   <div class="sh" id="shH"><button class="x" type="button" id="shX" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="tag" id="shS"></span><h2 id="shT"></h2><p id="shL"></p><svg class="ic" aria-hidden="true"><use id="shI" href="#i-vein"/></svg></div>
   <div class="sb" id="shB"></div>
   <div class="nx"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
@@ -356,7 +355,7 @@ const A=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* cards */
-$('#nApps').textContent=A.filter(a=>a.id!=='login').length;
+$('#eco').innerHTML=A.map(a=>`<li><button type="button" class="c-${a.id}" data-open="${a.id}"><i class="${a.st==='Live'?'':'o'}" aria-hidden="true"></i><b>${esc(a.name)}</b><span>${esc(a.st)}</span></button></li>`).join('');
 $('#cards').innerHTML=A.map(a=>`<li${a.id==='login'?' class="core"':''}><button type="button" class="card c-${a.id}" data-open="${a.id}"><div class="top"><span class="tag">${a.st}</span><svg aria-hidden="true"><use href="#i-${a.id}"/></svg></div><div class="bd"><h3>${a.name}</h3><p>${a.line}</p><div class="plats">${a.plats.map(p=>`<span>${p}</span>`).join('')}</div><span class="more">Read more</span></div></button></li>`).join('');
 
 /* puzzle cube */
@@ -440,10 +439,10 @@ const openApp=(id,push=true)=>{const i=A.findIndex(a=>a.id===id);if(i<0)return;c
  $('#shB').innerHTML=`<h4>What it is</h4><p>${esc(a.what)}</p><h4>What it does</h4><ul class="pts">${a.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h4>${a.id==='vein'?'Get it':'Where it stands'}</h4><ul class="links">${a.links.map(([b,s,u])=>u?`<li><a href="${esc(u)}"><b>${esc(b)}</b><small>${esc(s)}</small></a></li>`:`<li><span><b>${esc(b)}</b><small>${esc(s)}</small></span></li>`).join('')}</ul>`;
  $('#shB').scrollTop=0;
  const p=A[(i+A.length-1)%A.length],n=A[(i+1)%A.length];$('#prev').textContent='← '+p.name;$('#next').textContent=n.name+' →';
- sheet.classList.add('on');veil.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ sheet.classList.add('on');veil.classList.add('on');sheet.setAttribute('aria-hidden','false');sheet.inert=false;document.body.style.overflow='hidden';
  if(push&&location.hash!=='#app-'+id)history.replaceState(null,'','#app-'+id);
  $('#shX').focus({preventScroll:true})};
-const close=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');veil.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';
+const close=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');veil.classList.remove('on');sheet.setAttribute('aria-hidden','true');sheet.inert=true;document.body.style.overflow='';
  if(location.hash.startsWith('#app-'))history.replaceState(null,'','#apps');lastFocus?.focus?.({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!b.classList.contains('face')){e.preventDefault();openApp(b.dataset.open)}});
 $('#shX').onclick=close;veil.onclick=close;
