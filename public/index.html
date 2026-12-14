@@ -131,7 +131,7 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .nt.z p{color:var(--soft);font-size:16px;max-width:38ch;margin:0}
 .nt.z b{color:var(--ink);font-weight:600}
 .mob{display:none}
-@media(max-width:760px){.nt{display:none}.mob{display:block;margin-bottom:28px}.mob.z{margin:24px 0 0}.mob.z p{color:var(--soft);font-size:16px}}
+@media(max-width:760px){.nt.a,.nt.z{display:none}.mob{display:block;margin-bottom:28px}.mob.z{margin:24px 0 0}.mob.z p{color:var(--soft);font-size:16px}}
 
 /* presence: two phones */
 .acct{background:var(--panel);border-block:1px solid var(--line)}
@@ -181,7 +181,11 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .wire::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:0}
 .wire.go::after{animation:go .7s var(--out)}
 @keyframes go{0%{opacity:1;left:0}100%{opacity:0;left:100%}}
-@media(max-width:640px){.link span{display:none}.link svg{width:24px;height:24px}.ph>small{font-size:12px}}
+@media(max-width:640px){.link span{display:none}.link svg{width:24px;height:24px}.ph>small{font-size:12px}
+ .stb{font-size:max(9px,4.2cqw)}.mine .hi{font-size:max(14px,7.5cqw)}.mine .hi small,.leyla .lbl,.fr li:nth-child(n+4){display:none}
+ .apps button{font-size:max(10px,4.2cqw)}.now{font-size:max(10px,4.2cqw)}.now b{font-size:max(11px,4.6cqw)}
+ .leyla .bar{font-size:max(14px,7cqw)}.fr b{font-size:max(11px,4.6cqw)}.fr span{font-size:max(10px,3.9cqw)}
+ .fr li{flex-wrap:wrap}.fr em{font-size:max(10px,3.6cqw);margin-left:calc(12cqw + 3.5cqw)}.toast{font-size:max(10px,3.9cqw)}}
 .pres-note{text-align:center;font-size:14px;color:var(--soft);margin-top:28px}
 @media(prefers-reduced-motion:reduce){.toast,.fr li,.apps i{transition:none}.wire.go::after,.fr .flip{animation:none}}
 
@@ -491,8 +495,9 @@ const quat=R=>{const t=R[0][0]+R[1][1]+R[2][2];let w,x,y,z;
 const qmat=([w,x,y,z])=>[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]];
 const toId=(q,k)=>{const th=Math.acos(Math.min(1,q[0]));if(th<1e-4)return [1,0,0,0];const a=Math.sin((1-k)*th)/Math.sin(th),b=Math.sin(k*th)/Math.sin(th);
  const r=[q[0]*a+b,q[1]*a,q[2]*a,q[3]*a],n=Math.hypot(...r);return r.map(v=>v/n)};
-let lastT=-1;
+let lastT=-1,lastY=-1;
 const unfold=()=>{if(still){nb.style.setProperty('--p','0');return}
+ if((lastT===0||lastT===1)&&scrollY===lastY)return;lastY=scrollY;
  const vh=innerHeight,sr=scene.getBoundingClientRect(),br=nb.getBoundingClientRect(),cell=br.width/4;
  const hx=sr.left+sr.width/2,hy=sr.top+sr.height*.46,side=3*unit;
  const ox=br.left+cell*1.5,oy=br.top+cell*1.5;
@@ -507,7 +512,7 @@ const unfold=()=>{if(still){nb.style.setProperty('--p','0');return}
  const R=qmat(toId(quat(mm(V,Q)),mv1)),sc=side/cell+(1-side/cell)*mv1,dx=(hx-ox)*(1-mv1),dy=(hy-oy)*(1-mv1);
  net.style.transform=`translate3d(${dx}px,${dy}px,0) scale(${sc}) matrix3d(${R[0][0]},${R[1][0]},${R[2][0]},0,${R[0][1]},${R[1][1]},${R[2][1]},0,${R[0][2]},${R[1][2]},${R[2][2]},0,0,0,0,1)`;
  nb.style.perspectiveOrigin=`${cell*1.5+dx}px ${cell*1.5+dy}px`};
-addEventListener('resize',()=>{lastT=-1;unfold()});unfold();
+addEventListener('resize',()=>{lastT=-1;lastY=-1;unfold()});unfold();
 
 /* presence: two phones */
 const ACT=[
