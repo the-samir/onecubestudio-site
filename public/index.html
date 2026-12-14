@@ -12,10 +12,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;700&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4f3f0,#000);--panel:light-dark(#fbfaf8,#0e0e0e);--tint:light-dark(#ebe8e1,#161616);--ink:light-dark(#141518,#ededed);--soft:light-dark(#5b5a56,#a3a3a3);--line:light-dark(#d6d2ca,#262626);--gold:light-dark(#86662a,#c9a961);--on:light-dark(#fff,#000);
+--bg:light-dark(#f4f3f0,#000);--panel:light-dark(#fbfaf8,#0e0e0e);--tint:light-dark(#ebe8e1,#161616);--ink:light-dark(#141518,#ededed);--soft:light-dark(#5b5a56,#a3a3a3);--line:light-dark(#d6d2ca,#262626);--gold:light-dark(#4f30c9,#a996ff);--on:light-dark(#fff,#000);
 --vein:light-dark(#9a1c2a,#e05561);--heyo:light-dark(#1f63b5,#5aa2f0);--notes:light-dark(#17706b,#3fb8b0);--games:light-dark(#b4561a,#f08a3c);--login:var(--gold);
 --fd:Overpass,system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--out:cubic-bezier(.16,1,.3,1);--pad:max(5vw,16px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -40,7 +40,8 @@ p{margin:0 0 12px;text-wrap:pretty}
 /* top bar */
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 header .wrap{display:flex;align-items:center;gap:20px;height:64px;padding-inline:var(--pad)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px var(--fd)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em}
+.logo i{font-style:normal;font-weight:400;color:var(--soft)}
 .logo svg{width:28px;height:28px}
 nav{margin-left:auto;display:flex;gap:4px}
 nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;color:var(--soft)}
@@ -71,7 +72,7 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .face .st{position:relative;font-size:13px;font-weight:600;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:999px;align-self:flex-start}
 .face p{position:relative;margin:0;font-size:14px;line-height:1.4;opacity:.92;max-width:22ch}
 .face svg.ic{position:absolute;right:-8%;bottom:-8%;width:62%;height:62%;opacity:.2}
-.f-vein{background:#9a1c2a}.f-heyo{background:#1f63b5}.f-login{background:#86662a}.f-notes{background:#17706b}.f-games{background:#b4561a}.f-studio{background:#141518;justify-content:center;align-items:center}
+.f-vein{background:#9a1c2a}.f-heyo{background:#1f63b5}.f-login{background:#4F30C9}.f-notes{background:#17706b}.f-games{background:#b4561a}.f-studio{background:#130E22;justify-content:center;align-items:center}
 .f-studio svg{width:46%;height:46%}
 .hint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:14px;color:var(--soft)}
 
@@ -97,7 +98,7 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .card .more{margin-top:auto;padding-top:10px;font-size:15px;font-weight:600;color:var(--c)}
 .c-vein{--c:var(--vein)}.c-heyo{--c:var(--heyo)}.c-login{--c:var(--login)}.c-notes{--c:var(--notes)}.c-games{--c:var(--games)}
 .card .top{background:var(--cf)}
-.c-vein .top{--cf:#9a1c2a}.c-heyo .top{--cf:#1f63b5}.c-login .top{--cf:#86662a}.c-notes .top{--cf:#17706b}.c-games .top{--cf:#b4561a}
+.c-vein .top{--cf:#9a1c2a}.c-heyo .top{--cf:#1f63b5}.c-login .top{--cf:#4F30C9}.c-notes .top{--cf:#17706b}.c-games .top{--cf:#b4561a}
 .plats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .plats span{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--tint)}
 
@@ -131,7 +132,7 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .hub{position:relative;height:100%;min-height:120px;display:grid;place-items:center}
 .hub::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--line)}
 @media(max-width:820px){.hub{min-height:110px}.hub::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}}
-.node{position:relative;width:76px;height:76px;border-radius:22px;background:var(--ink);display:grid;place-items:center;transition:transform .4s var(--out)}
+.node{position:relative;width:76px;height:76px;border-radius:22px;background:#130E22;display:grid;place-items:center;transition:transform .4s var(--out)}
 .node svg{width:44px;height:44px}
 .node.ping{animation:ping .8s var(--out)}
 @keyframes ping{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
@@ -155,7 +156,7 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .byme p{margin:0;flex:1 1 320px;font-size:18px}
 
 /* contact */
-.contact{background:#000;color:#ededed;--soft:#a3a3a3;--line:#2c2c2c;--panel:#0e0e0e;--tint:#1a1a1a;--gold:#c9a961;--ink:#ededed;--bg:#000}
+.contact{background:#000;color:#ededed;--soft:#a3a3a3;--line:#2c2c2c;--panel:#0e0e0e;--tint:#1a1a1a;--gold:#a996ff;--ink:#ededed;--bg:#000}
 .contact h2{font-size:clamp(36px,5.4vw,64px);letter-spacing:-.02em;max-width:16ch}
 .contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .mail{position:relative}
@@ -203,7 +204,7 @@ footer .sp{margin-left:auto}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-cube" viewBox="0 0 64 64"><path d="M32 8 54 20 32 32 10 20z" fill="#c9a961"/><path d="M10 20 32 32v24L10 44z" fill="#86662a"/><path d="M54 20 32 32v24l22-12z" fill="#5e481d"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 64 64"><path d="M32 8 54 20.7 32 33.4 10 20.7z" fill="#C4B5FF"/><path d="M10 20.7 32 33.4v25.4L10 46.1z" fill="#7C5CFF"/><path d="M32 33.4 54 20.7v25.4L32 58.8z" fill="#4F30C9"/></symbol>
     <symbol id="i-vein" viewBox="0 0 64 64"><path fill="currentColor" d="M26 10v30.5A9 9 0 1 0 32 49V22l20-5v17.5A9 9 0 1 0 58 43V4z"/></symbol>
     <symbol id="i-heyo" viewBox="0 0 64 64"><path fill="currentColor" d="M10 10h44a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H28L14 58v-10h-4a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z"/></symbol>
     <symbol id="i-login" viewBox="0 0 64 64"><path fill="currentColor" d="M32 6a13 13 0 1 1 0 26 13 13 0 0 1 0-26zM8 58c0-13 10-20 24-20s24 7 24 20z"/></symbol>
@@ -213,7 +214,7 @@ footer .sp{margin-left:auto}
 </svg>
 
 <header><div class="wrap">
-  <a class="logo" href="#top" aria-label="OneCubeStudio home"><svg aria-hidden="true"><use href="#i-cube"/></svg>OneCubeStudio</a>
+  <a class="logo" href="#top" aria-label="OneCubeStudio home"><svg aria-hidden="true"><use href="#i-cube"/></svg><span>OneCube<i>Studio</i></span></a>
   <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#account">One account</a><a href="#how">How we build</a><a class="k" href="#contact">Contact</a></nav>
 </div></header>
 
@@ -316,7 +317,7 @@ const A=[
   what:'Heyo is the home for every conversation across OneCubeStudio. Messages and private rooms are end to end encrypted, using audited libraries only. Voice rooms come in the first version.',
   pts:['Encrypted direct messages and private rooms','Voice rooms','See when friends are listening in Vein','Later: watch and listen together in a room'],
   links:[['iPhone and Android','First version in the works','']]},
- {id:'login',name:'OneCube login',st:'In the works',c:'#86662a',line:'One sign-in for every app.',
+ {id:'login',name:'OneCube login',st:'In the works',c:'#4F30C9',line:'One sign-in for every app.',
   plats:['Every app'],
   what:'One account carries your profile, handle, friends and inbox into every OneCubeStudio app. Vein moves onto it first, then Heyo launches on it.',
   pts:['One handle and profile everywhere','One friends list and block list','Status that shows which app you are in','Your data can be exported any time'],
