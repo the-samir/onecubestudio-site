@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OneCubeStudio</title>
 <meta name="claude:search" content="Studio website for OneCubeStudio, a small app studio. A playable three by three puzzle cube, scrambled a few twists, rebuilds the app faces when solved, cards open side sheets with status and links, and a live demo shows a friend's status moving between a music player and a chat app. Black at night, porcelain by day, with a colour per app.">
-<meta name="description" content="OneCubeStudio makes small apps that share one account. Vein, the music player for songs you own, is live on five platforms. Heyo, OneCube Notes and games are on the way.">
+<meta name="description" content="OneCubeStudio builds OneCube, a growing set of small apps that share one account, one friends list and one encrypted inbox. Music, chat, notes and games so far.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="OneCubeStudio, small apps that share one account">
-<meta property="og:description" content="Vein is live on five platforms. Heyo, OneCube Notes and games are on the way, all on one OneCube account.">
+<meta property="og:description" content="A growing set of small apps on one OneCube account: one sign-in, one friends list, one encrypted inbox.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,13 +94,13 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .hd p{max-width:44ch;color:var(--soft);margin:0}
 .apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .apps li{grid-column:span 2}
-.apps li:nth-child(-n+2){grid-column:span 3}
-@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apps li,.apps li:nth-child(-n+2){grid-column:span 1}.apps li:first-child{grid-column:1/-1}}
+.apps li.core{grid-column:1/-1}
+@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apps li{grid-column:span 1}}
 @media(max-width:560px){.apps{grid-template-columns:minmax(0,1fr)}}
 .card{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:0;cursor:pointer;overflow:hidden;transition:transform .3s var(--out),border-color .3s}
 .card:hover{transform:translateY(-4px);border-color:var(--c)}
 .card .top{position:relative;background:var(--c);color:#fff;padding:22px 22px 0;height:150px;overflow:hidden}
-.apps li:nth-child(-n+2) .top{height:190px}
+.apps li.core .top{height:150px}
 .card .top svg{position:absolute;right:16px;bottom:-26px;width:150px;height:150px;opacity:.28;transition:transform .5s var(--out)}
 .card:hover .top svg{transform:rotate(-8deg) scale(1.06)}
 .card .top .tag{background:rgba(0,0,0,.22);border-color:transparent}
@@ -240,12 +240,12 @@ footer .sp{margin-left:auto}
 <section class="band"><div class="wrap hero">
   <div>
     <h1>Small apps that share one account</h1>
-    <p class="lede">OneCubeStudio is a one-person app studio in Baku. <b>Vein</b>, the music player for songs you own, is live on five platforms. <b>Heyo</b>, Notes and games come next, and they all run on one OneCube account.</p>
-    <div class="cta"><a class="btn g" href="#apps">See the apps</a><a class="btn" href="#app-vein" data-open="vein">Get Vein</a></div>
+    <p class="lede">OneCubeStudio is a one-person studio in Baku building <b>OneCube</b>, a set of small apps for music, chat, notes and play. Sign in once and your profile, friends and inbox come with you into every app.</p>
+    <div class="cta"><a class="btn g" href="#apps">See the apps</a><a class="btn" href="#account">How OneCube works</a></div>
     <div class="stats">
-      <div><b>5</b><span>platforms Vein runs on</span></div>
-      <div><b>5</b><span>apps in the plan</span></div>
-      <div><b>1</b><span>account for all of them</span></div>
+      <div><b>1</b><span>account for every app</span></div>
+      <div><b id="nApps">4</b><span>apps in the plan</span></div>
+      <div><b>1</b><span>friends list everywhere</span></div>
     </div>
   </div>
   <div class="stage">
@@ -259,7 +259,7 @@ footer .sp{margin-left:auto}
 </div></section>
 
 <section class="band" id="apps"><div class="wrap">
-  <div class="hd"><h2>The apps</h2><p>One app is out, the rest are in the works. Each one stands on its own, and each one gets better with friends on the same account.</p></div>
+  <div class="hd"><h2>The OneCube apps</h2><p>Each app does one thing well on its own. Together they share your account, your friends and your status, so a new app starts with everyone you already know.</p></div>
   <ul class="apps" id="cards"></ul>
 </div></section>
 
@@ -310,12 +310,11 @@ footer .sp{margin-left:auto}
       <summary class="btn g" aria-label="Email options for samir@onecubestudio.com">samir@onecubestudio.com<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <div class="menu"><a href="mailto:samir@onecubestudio.com">Send email</a><button type="button" data-copy>Copy address</button></div>
     </details>
-    <a class="btn" href="https://veinmusic.app">veinmusic.app</a>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 OneCubeStudio · Baku</span><a href="https://veinmusic.app">Vein</a><a href="https://samirabilhasanli.cv">Samir Abilhasanli</a><a class="sp" href="#top">Back to top</a></div></footer>
+<footer><div class="wrap"><span>© 2026 OneCubeStudio · Baku</span><a href="#apps">Apps</a><a href="https://samirabilhasanli.cv">Samir Abilhasanli</a><a class="sp" href="#top">Back to top</a></div></footer>
 
 <div class="veil" id="veil"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
@@ -328,6 +327,11 @@ footer .sp{margin-left:auto}
 {
 const $=s=>document.querySelector(s);
 const A=[
+ {id:'login',name:'OneCube login',st:'In the works',c:'#4F30C9',line:'The heart of OneCube. One sign-in, one friends list and one inbox for every app.',
+  plats:['Every app'],
+  what:'One account carries your profile, handle, friends and inbox into every OneCubeStudio app. Vein moves onto it first, then Heyo launches on it.',
+  pts:['One handle and profile everywhere','One friends list and block list','Status that shows which app you are in','Your data can be exported any time'],
+  links:[['Vein','Moves onto it first','']]},
  {id:'vein',name:'Vein',st:'Live',c:'#9a1c2a',line:'The music player for songs you already own.',
   plats:['Android','iPhone','Windows','Linux','Web'],
   what:'Vein plays the music files you own, with radio, podcasts, synced lyrics and rooms to listen together with friends. Your library needs no account. Sign in with Google to back up to Drive, add friends and open listen-together rooms.',
@@ -338,11 +342,6 @@ const A=[
   what:'Heyo is the home for every conversation across OneCubeStudio. Messages and private rooms are end to end encrypted, using audited libraries only. Voice rooms come in the first version.',
   pts:['Encrypted direct messages and private rooms','Voice rooms','See when friends are listening in Vein','Later: watch and listen together in a room'],
   links:[['iPhone and Android','First version in the works','']]},
- {id:'login',name:'OneCube login',st:'In the works',c:'#4F30C9',line:'One sign-in for every app.',
-  plats:['Every app'],
-  what:'One account carries your profile, handle, friends and inbox into every OneCubeStudio app. Vein moves onto it first, then Heyo launches on it.',
-  pts:['One handle and profile everywhere','One friends list and block list','Status that shows which app you are in','Your data can be exported any time'],
-  links:[['Vein','Moves onto it first','']]},
  {id:'notes',name:'OneCube Notes',st:'Idea',c:'#17706b',line:'Private notes on anything in the apps.',
   plats:['Idea'],
   what:'Attach a private, encrypted note to a song in Vein or a friend in Heyo. A Notes app gathers all of them in one place. Only you can read them.',
@@ -357,7 +356,8 @@ const A=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* cards */
-$('#cards').innerHTML=A.map(a=>`<li><button type="button" class="card c-${a.id}" data-open="${a.id}"><div class="top"><span class="tag">${a.st}</span><svg aria-hidden="true"><use href="#i-${a.id}"/></svg></div><div class="bd"><h3>${a.name}</h3><p>${a.line}</p><div class="plats">${a.plats.map(p=>`<span>${p}</span>`).join('')}</div><span class="more">Read more</span></div></button></li>`).join('');
+$('#nApps').textContent=A.filter(a=>a.id!=='login').length;
+$('#cards').innerHTML=A.map(a=>`<li${a.id==='login'?' class="core"':''}><button type="button" class="card c-${a.id}" data-open="${a.id}"><div class="top"><span class="tag">${a.st}</span><svg aria-hidden="true"><use href="#i-${a.id}"/></svg></div><div class="bd"><h3>${a.name}</h3><p>${a.line}</p><div class="plats">${a.plats.map(p=>`<span>${p}</span>`).join('')}</div><span class="more">Read more</span></div></button></li>`).join('');
 
 /* puzzle cube */
 const FACE={vein:[2,1],heyo:[0,1],notes:[2,-1],games:[0,-1],login:[1,-1],studio:[1,1]};
