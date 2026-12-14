@@ -96,7 +96,7 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .sec-h{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.02em;max-width:14ch}
 .sec-p{color:var(--soft);max-width:40ch;margin-top:16px;font-size:18px}
 #apps{padding-top:clamp(24px,4vw,56px)}
-.netbox{position:relative;width:min(100%,1000px);margin-inline:auto;aspect-ratio:4/3;container-type:inline-size;perspective:2400px;--p:0}
+.netbox{position:relative;width:min(100%,1000px);margin-inline:auto;aspect-ratio:4/3;container-type:inline-size;perspective:1500px;--p:0;z-index:3}
 .net{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:37.5cqw 37.5cqw -12.5cqw;
  transform:translateX(calc(12.5cqw*var(--p))) rotateX(calc(-24deg*var(--p))) rotateY(calc(34deg*var(--p)))}
 .hg{position:absolute;width:25cqw;height:25cqw;transform-style:preserve-3d}
@@ -109,17 +109,17 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .fc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:clamp(10px,2.2cqw,24px);border:0;border-radius:3px;background:var(--cf);color:#fff;cursor:pointer;
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -40px 60px -40px rgba(0,0,0,.35);transition:filter .25s}
 .fc:hover{filter:brightness(1.12)}
+.net .fc{opacity:var(--fo,1)}
 .fc:focus-visible{outline-offset:-4px;outline-color:#fff}
 .fc .ic{width:clamp(26px,6.5cqw,64px);height:clamp(26px,6.5cqw,64px);margin-top:auto;opacity:.95}
 .fc h3{font-size:clamp(13px,2.9cqw,30px);margin-top:clamp(6px,1.2cqw,14px);letter-spacing:-.01em}
 .fc .st{font-size:clamp(10px,1.35cqw,13px);font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.24);line-height:1.5}
 .fc .ln{font-size:14px;line-height:1.4;margin:6px 0 0;opacity:.95;max-width:24ch}
-@container (max-width:700px){.fc .ln{display:none}.fc .st{display:none}.fc h3{font-size:clamp(11px,3cqw,16px)}.fc.nx .plus{font-size:7cqw}}
+@container (max-width:700px){.fc .ln{display:none}.fc .st{display:none}.fc h3{font-size:clamp(11px,3cqw,16px)}}
 /* the empty sixth face */
-.fc.nx{background:none;cursor:default;color:var(--soft);box-shadow:none;outline:2px dashed var(--line);outline-offset:-2px}
+.fc.nx{background:#130E22;cursor:default;color:#c4b5ff}
 .fc.nx:hover{filter:none}
-.fc.nx .plus{margin-top:auto;font:300 clamp(28px,7cqw,70px)/1 var(--fd);color:var(--gold)}
-.fc.nx h3{color:var(--ink)}
+.fc.nx h3{color:#fff}
 /* glue tabs, the paper detail */
 .tab{position:absolute;left:18%;right:18%;height:2.2cqw;background:color-mix(in srgb,var(--cf) 28%,var(--bg));opacity:calc(.9 - var(--p)*3);pointer-events:none}
 .tab.up{bottom:100%;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
@@ -259,9 +259,9 @@ footer .sp{margin-left:auto}
   <div class="netbox" id="netbox">
     <div class="nt a"><h2 class="sec-h">Six faces, one cube</h2><p class="sec-p">Every OneCube app is one face of the same cube. The account sits in the middle and holds the rest together.</p></div>
     <div class="net" id="net"></div>
-    <div class="nt z"><p>Tap a face to read about that app. <b>One face is still blank</b>, kept for the next app we plan.</p></div>
+    <div class="nt z"><p>This is the cube from the top of the page, opened up. Tap a face to read about that app. <b>The studio face</b> goes to the next app we plan.</p></div>
   </div>
-  <div class="mob z"><p>Tap a face to read about that app. One face is still blank, kept for the next app we plan.</p></div>
+  <div class="mob z"><p>This is the cube from the top of the page, opened up. Tap a face to read about that app. The studio face goes to the next app we plan.</p></div>
 </div></section>
 
 <section class="band acct" id="account"><div class="wrap pres">
@@ -407,7 +407,7 @@ scene.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag
 const up=e=>{if(!drag)return;const d=drag;drag=null;scene.classList.remove('grab');
  if(moved<6&&d.mode==='twist'&&!d.done)openApp(d.app)};
 scene.addEventListener('pointerup',up);scene.addEventListener('pointercancel',()=>{drag=null;scene.classList.remove('grab')});
-const tick=()=>{if(!drag){spin(vx,vy);vx*=.93;vy*=.94;if(!touched&&!still)vy+=(.09-vy)*.05;norm()}paint();requestAnimationFrame(tick)};
+const tick=()=>{if(!drag){spin(vx,vy);vx*=.93;vy*=.94;if(!touched&&!still)vy+=(.09-vy)*.05;norm()}paint();if(typeof unfold==='function')unfold();requestAnimationFrame(tick)};
 const ro=new ResizeObserver(size);ro.observe(scene);size();paint();requestAnimationFrame(tick);
 (async()=>{do{await run(randMoves(3),0)}while(solved());moves=0;armed=true;btns()})();
 
@@ -440,11 +440,40 @@ const by=id=>A.find(a=>a.id===id);
 const face=id=>{const a=by(id);return `<button type="button" class="fc c-${id}" data-open="${id}" aria-label="${esc(a.name)}, ${esc(a.st)}"><span class="st">${esc(a.st)}</span><svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg><h3>${esc(a.name)}</h3><p class="ln">${esc(a.line)}</p></button>`};
 $('#net').innerHTML=`<div class="hg ce">${face('login')}
  <div class="hg l"><i class="tab up"></i><i class="tab dn"></i>${face('heyo')}</div>
- <div class="hg r">${face('vein')}<div class="hg b"><i class="tab up"></i><i class="tab dn"></i><div class="fc nx"><span class="plus" aria-hidden="true">+</span><h3>Next app</h3><p class="ln">Being planned now.</p></div></div></div>
- <div class="hg t">${face('notes')}</div>
- <div class="hg d">${face('games')}</div></div>`;
-const nb=$('#netbox');
-nb.style.setProperty('--p','0');
+ <div class="hg r">${face('games')}<div class="hg b"><i class="tab up"></i><i class="tab dn"></i><div class="fc nx"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><h3>OneCubeStudio</h3><p class="ln">This face goes to the next app.</p></div></div></div>
+ <div class="hg t">${face('vein')}</div>
+ <div class="hg d">${face('notes')}</div></div>`;
+const nb=$('#netbox'),net=$('#net');
+/* scroll opens the hero cube into this net. Q turns net sides into the hero cube's sides
+   (net front=login is the hero's top, net top=vein is the hero's front, and so on) */
+const Q=[[-1,0,0],[0,0,-1],[0,-1,0]];
+const ss=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
+const quat=R=>{const t=R[0][0]+R[1][1]+R[2][2];let w,x,y,z;
+ if(t>0){const S=Math.sqrt(t+1)*2;w=S/4;x=(R[2][1]-R[1][2])/S;y=(R[0][2]-R[2][0])/S;z=(R[1][0]-R[0][1])/S}
+ else if(R[0][0]>R[1][1]&&R[0][0]>R[2][2]){const S=Math.sqrt(1+R[0][0]-R[1][1]-R[2][2])*2;w=(R[2][1]-R[1][2])/S;x=S/4;y=(R[0][1]+R[1][0])/S;z=(R[0][2]+R[2][0])/S}
+ else if(R[1][1]>R[2][2]){const S=Math.sqrt(1+R[1][1]-R[0][0]-R[2][2])*2;w=(R[0][2]-R[2][0])/S;x=(R[0][1]+R[1][0])/S;y=S/4;z=(R[1][2]+R[2][1])/S}
+ else{const S=Math.sqrt(1+R[2][2]-R[0][0]-R[1][1])*2;w=(R[1][0]-R[0][1])/S;x=(R[0][2]+R[2][0])/S;y=(R[1][2]+R[2][1])/S;z=S/4}
+ return w<0?[-w,-x,-y,-z]:[w,x,y,z]};
+const qmat=([w,x,y,z])=>[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]];
+const toId=(q,k)=>{const th=Math.acos(Math.min(1,q[0]));if(th<1e-4)return [1,0,0,0];const a=Math.sin((1-k)*th)/Math.sin(th),b=Math.sin(k*th)/Math.sin(th);
+ const r=[q[0]*a+b,q[1]*a,q[2]*a,q[3]*a],n=Math.hypot(...r);return r.map(v=>v/n)};
+let lastT=-1;
+const unfold=()=>{if(still){nb.style.setProperty('--p','0');return}
+ const vh=innerHeight,sr=scene.getBoundingClientRect(),br=nb.getBoundingClientRect(),cell=br.width/4;
+ const hx=sr.left+sr.width/2,hy=sr.top+sr.height*.46,side=3*unit;
+ const ox=br.left+cell*1.5,oy=br.top+cell*1.5;
+ const s0=Math.max(0,hy+scrollY-vh*.5),s1=Math.max(s0+240,oy+scrollY-vh*.5);
+ const t=Math.min(1,Math.max(0,(scrollY-s0)/(s1-s0)));
+ if(t===lastT&&(t===0||t===1))return;lastT=t;
+ const mv1=ss(0,.75,t),p=1-ss(.3,1,t),fade=ss(0,.06,t);
+ cube.parentElement.style.opacity=1-fade;scene.style.pointerEvents=fade>.5?'none':'';
+ nb.style.setProperty('--fo',fade.toFixed(3));net.style.visibility=t>0?'':'hidden';
+ nb.style.setProperty('--p',p.toFixed(4));
+ if(t>=1){net.style.transform='none';nb.style.perspectiveOrigin='';return}
+ const R=qmat(toId(quat(mm(V,Q)),mv1)),sc=side/cell+(1-side/cell)*mv1,dx=(hx-ox)*(1-mv1),dy=(hy-oy)*(1-mv1);
+ net.style.transform=`translate3d(${dx}px,${dy}px,0) scale(${sc}) matrix3d(${R[0][0]},${R[1][0]},${R[2][0]},0,${R[0][1]},${R[1][1]},${R[2][1]},0,${R[0][2]},${R[1][2]},${R[2][2]},0,0,0,0,1)`;
+ nb.style.perspectiveOrigin=`${cell*1.5+dx}px ${cell*1.5+dy}px`};
+addEventListener('resize',()=>{lastT=-1;unfold()});unfold();
 
 /* presence */
 const ACT=[
