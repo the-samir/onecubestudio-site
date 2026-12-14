@@ -95,6 +95,7 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .c-vein{--c:var(--vein);--cf:#9a1c2a}.c-heyo{--c:var(--heyo);--cf:#1f63b5}.c-login{--c:var(--login);--cf:#4F30C9}.c-notes{--c:var(--notes);--cf:#17706b}.c-games{--c:var(--games);--cf:#b4561a}
 .sec-h{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.02em;max-width:14ch}
 .sec-p{color:var(--soft);max-width:40ch;margin-top:16px;font-size:18px}
+#apps{padding-top:clamp(24px,4vw,56px)}
 .netbox{position:relative;width:min(100%,1000px);margin-inline:auto;aspect-ratio:4/3;container-type:inline-size;perspective:2400px;--p:0}
 .net{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:37.5cqw 37.5cqw -12.5cqw;
  transform:translateX(calc(12.5cqw*var(--p))) rotateX(calc(-24deg*var(--p))) rotateY(calc(34deg*var(--p)))}
@@ -119,8 +120,6 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .fc.nx:hover{filter:none}
 .fc.nx .plus{margin-top:auto;font:300 clamp(28px,7cqw,70px)/1 var(--fd);color:var(--gold)}
 .fc.nx h3{color:var(--ink)}
-/* folded: every face gets a solid back so the cube reads as closed */
-.netbox.folded .fc.nx{background:#241a42;color:#c4b5ff;outline:0}
 /* glue tabs, the paper detail */
 .tab{position:absolute;left:18%;right:18%;height:2.2cqw;background:color-mix(in srgb,var(--cf) 28%,var(--bg));opacity:calc(.9 - var(--p)*3);pointer-events:none}
 .tab.up{bottom:100%;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
@@ -445,9 +444,7 @@ $('#net').innerHTML=`<div class="hg ce">${face('login')}
  <div class="hg t">${face('notes')}</div>
  <div class="hg d">${face('games')}</div></div>`;
 const nb=$('#netbox');
-const fold=()=>{let p=0;if(!still){const r=nb.getBoundingClientRect(),vh=innerHeight;p=Math.min(1,Math.max(0,(r.top-vh*.12)/(vh*.5)));p=p*p*(3-2*p)}
- nb.style.setProperty('--p',p.toFixed(4));nb.classList.toggle('folded',p>.5)};
-addEventListener('scroll',()=>requestAnimationFrame(fold),{passive:true});addEventListener('resize',fold);fold();
+nb.style.setProperty('--p','0');
 
 /* presence */
 const ACT=[
