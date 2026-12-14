@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OneCubeStudio</title>
+<meta name="claude:search" content="Studio website for OneCubeStudio, a small app studio. A cube you can drag and spin shows each app on a face, cards open side sheets with status and links, and a live demo shows a friend's status moving between a music player and a chat app. Black at night, porcelain by day, with a colour per app.">
+<meta name="description" content="OneCubeStudio makes small apps that share one account. Vein, the music player for songs you own, is live on five platforms. Heyo, OneCube Notes and games are on the way.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="OneCubeStudio, small apps that share one account">
+<meta property="og:description" content="Vein is live on five platforms. Heyo, OneCube Notes and games are on the way, all on one OneCube account.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f0,#000);--panel:light-dark(#fbfaf8,#0e0e0e);--tint:light-dark(#ebe8e1,#161616);--ink:light-dark(#141518,#ededed);--soft:light-dark(#5b5a56,#a3a3a3);--line:light-dark(#d6d2ca,#262626);--gold:light-dark(#86662a,#c9a961);--on:light-dark(#fff,#000);
+--vein:light-dark(#9a1c2a,#e05561);--heyo:light-dark(#1f63b5,#5aa2f0);--notes:light-dark(#17706b,#3fb8b0);--games:light-dark(#b4561a,#f08a3c);--login:var(--gold);
+--fd:Overpass,system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--out:cubic-bezier(.16,1,.3,1);--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:72px;accent-color:var(--gold)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
+::selection{background:var(--gold);color:var(--on)}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:800;margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0 0 12px;text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.soft{color:var(--soft)}
+.lbl{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer;transition:border-color .2s,transform .2s var(--out)}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid currentColor;line-height:1.4}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px;padding-inline:var(--pad)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px var(--fd)}
+.logo svg{width:28px;height:28px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;color:var(--soft)}
+nav a:hover{color:var(--ink);background:var(--tint)}
+@media(max-width:640px){nav a:not(.k){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(40px,6.2vw,76px);letter-spacing:-.02em;font-weight:900}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);max-width:36ch;margin-top:22px;color:var(--soft)}
+.hero .lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,4vw,44px);margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{display:grid}
+.stats b{font:900 clamp(30px,3.4vw,40px)/1 var(--fd)}
+.stats span{font-size:14px;color:var(--soft);margin-top:6px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* cube */
+.scene{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto;perspective:1400px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.scene.grab{cursor:grabbing}
+.floor{position:absolute;left:18%;right:18%;bottom:4%;height:12%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ink) 22%,transparent),transparent);filter:blur(4px)}
+.cube{--s:min(58vw,300px);position:absolute;left:50%;top:46%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d}
+@media(max-width:860px){.cube{--s:min(56vw,280px)}}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2.4vw,26px);border-radius:6px;color:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;cursor:pointer;border:0;text-align:left;font:inherit}
+.face::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.22),transparent 45%,rgba(0,0,0,.28));pointer-events:none}
+.face h3{font-size:clamp(26px,3.4vw,40px);font-weight:900;position:relative}
+.face .st{position:relative;font-size:13px;font-weight:600;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:999px;align-self:flex-start}
+.face p{position:relative;margin:0;font-size:14px;line-height:1.4;opacity:.92;max-width:22ch}
+.face svg.ic{position:absolute;right:-8%;bottom:-8%;width:62%;height:62%;opacity:.2}
+.f-vein{background:#9a1c2a}.f-heyo{background:#1f63b5}.f-login{background:#86662a}.f-notes{background:#17706b}.f-games{background:#b4561a}.f-studio{background:#141518;justify-content:center;align-items:center}
+.f-studio svg{width:46%;height:46%}
+.hint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:14px;color:var(--soft)}
+
+/* apps */
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.hd h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.015em;max-width:18ch}
+.hd p{max-width:44ch;color:var(--soft);margin:0}
+.apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.apps li{grid-column:span 2}
+.apps li:nth-child(-n+2){grid-column:span 3}
+@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apps li,.apps li:nth-child(-n+2){grid-column:span 1}.apps li:first-child{grid-column:1/-1}}
+@media(max-width:560px){.apps{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:0;cursor:pointer;overflow:hidden;transition:transform .3s var(--out),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--c)}
+.card .top{position:relative;background:var(--c);color:#fff;padding:22px 22px 0;height:150px;overflow:hidden}
+.apps li:nth-child(-n+2) .top{height:190px}
+.card .top svg{position:absolute;right:16px;bottom:-26px;width:150px;height:150px;opacity:.28;transition:transform .5s var(--out)}
+.card:hover .top svg{transform:rotate(-8deg) scale(1.06)}
+.card .top .tag{background:rgba(0,0,0,.22);border-color:transparent}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:28px}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.card .more{margin-top:auto;padding-top:10px;font-size:15px;font-weight:600;color:var(--c)}
+.c-vein{--c:var(--vein)}.c-heyo{--c:var(--heyo)}.c-login{--c:var(--login)}.c-notes{--c:var(--notes)}.c-games{--c:var(--games)}
+.card .top{background:var(--cf)}
+.c-vein .top{--cf:#9a1c2a}.c-heyo .top{--cf:#1f63b5}.c-login .top{--cf:#86662a}.c-notes .top{--cf:#17706b}.c-games .top{--cf:#b4561a}
+.plats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.plats span{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--tint)}
+
+/* one account demo */
+.acct{background:var(--panel);border-block:1px solid var(--line)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;gap:0}
+@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr);gap:0}}
+.phone{background:var(--bg);border:1px solid var(--line);border-radius:30px;padding:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);max-width:380px;width:100%;justify-self:center}
+.phone .bar{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px;font:800 18px var(--fd)}
+.phone .bar i{width:26px;height:26px;border-radius:8px;display:block}
+.phone .bar small{margin-left:auto;font:500 13px var(--fb);color:var(--soft)}
+.np{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--tint)}
+.art{width:64px;height:64px;border-radius:12px;flex:none;background:linear-gradient(135deg,#e05561,#9a1c2a 55%,#3a0a10)}
+.np b{display:block;font-size:16px}.np span{font-size:14px;color:var(--soft)}
+.prog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--vein)}
+.ctrl{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:grid;place-items:center}
+.ctrl button.on{background:var(--vein);border-color:var(--vein);color:#fff}
+.ctrl svg{width:20px;height:20px}
+.fr{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.fr li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}
+.fr li.me{background:var(--tint)}
+.av{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff}
+.av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg);background:var(--dot,#777)}
+.fr b{display:block;font-size:15px}.fr span{display:block;font-size:13px;color:var(--soft);transition:color .3s}
+.fr span.hot{color:var(--ink)}
+.room{margin-top:12px;display:flex;gap:8px}
+.room button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:600}
+.room button.on{background:var(--heyo);border-color:var(--heyo);color:#fff}
+.hub{position:relative;height:100%;min-height:120px;display:grid;place-items:center}
+.hub::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--line)}
+@media(max-width:820px){.hub{min-height:110px}.hub::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}}
+.node{position:relative;width:76px;height:76px;border-radius:22px;background:var(--ink);display:grid;place-items:center;transition:transform .4s var(--out)}
+.node svg{width:44px;height:44px}
+.node.ping{animation:ping .8s var(--out)}
+@keyframes ping{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.node small{position:absolute;top:calc(100% + 8px);white-space:nowrap;font-size:13px;font-weight:600;color:var(--soft)}
+.pulse{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold);top:50%;left:50%;margin:-6px;opacity:0}
+.note{font-size:14px;color:var(--soft);margin-top:28px;text-align:center}
+.log{max-width:620px;margin:28px auto 0;text-align:center;font-size:17px;min-height:2em}
+.log b{color:var(--gold)}
+
+/* how */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.steps li{padding:22px 22px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.steps li.ai::before{background:var(--gold);border-color:var(--gold)}
+.steps h3{font-size:22px;margin-bottom:8px}
+.steps p{font-size:16px;color:var(--soft)}
+.steps .who{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--soft)}
+.steps li.ai .who{color:var(--gold)}
+.byme{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:clamp(36px,5vw,56px);padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
+.byme p{margin:0;flex:1 1 320px;font-size:18px}
+
+/* contact */
+.contact{background:#000;color:#ededed;--soft:#a3a3a3;--line:#2c2c2c;--panel:#0e0e0e;--tint:#1a1a1a;--gold:#c9a961;--ink:#ededed;--bg:#000}
+.contact h2{font-size:clamp(36px,5.4vw,64px);letter-spacing:-.02em;max-width:16ch}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.mail{position:relative}
+.mail summary{list-style:none;cursor:pointer}
+.mail summary::-webkit-details-marker{display:none}
+.mail .chev{width:14px;height:14px;transition:transform .25s var(--out)}
+.mail[open] .chev{transform:rotate(180deg)}
+.mail .menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:4;min-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;display:grid}
+.mail .menu a,.mail .menu button{padding:11px 14px;border-radius:9px;text-decoration:none;background:none;border:0;cursor:pointer;text-align:left;font:inherit;font-size:15px;min-height:44px}
+.mail .menu a:hover,.mail .menu button:hover{background:var(--tint)}
+.mail .done{color:var(--gold)}
+.contact .btn.g{background:#ededed;color:#000;border-color:#ededed}
+footer{background:#000;color:#a3a3a3;border-top:1px solid #222;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom,0px))}
+footer a{color:#ededed}
+footer .sp{margin-left:auto}
+
+/* sheet */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8;opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;z-index:9;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .45s var(--out);display:flex;flex-direction:column;overflow:hidden}
+.sheet.on{transform:none}
+.sheet .sh{position:relative;background:var(--cf);color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 24px 26px;overflow:hidden;flex:none}
+.sheet .sh svg.ic{position:absolute;right:-20px;bottom:-40px;width:190px;height:190px;opacity:.25}
+.sheet .sh h2{font-size:clamp(34px,6vw,48px);margin-top:36px;position:relative}
+.sheet .sh p{position:relative;margin:10px 0 0;max-width:34ch;opacity:.95}
+.sheet .sh .tag{background:rgba(0,0,0,.22);border-color:transparent;position:relative}
+.x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;cursor:pointer;display:grid;place-items:center;z-index:2}
+.x svg{width:18px;height:18px}
+.sb{padding:24px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.sb h4{font-size:15px;font-family:var(--fb);font-weight:600;color:var(--soft);margin:22px 0 10px}
+.sb h4:first-child{margin-top:0}
+.sb ul.pts{margin:0;padding-left:20px}
+.sb ul.pts li{margin-bottom:6px}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.links a,.links span{display:block;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-decoration:none;min-height:44px}
+.links a:hover{border-color:var(--c)}
+.links b{display:block;font-size:15px}.links small{display:block;font-size:13px;color:var(--soft)}
+.links span{opacity:.7}
+.nx{display:flex;justify-content:space-between;gap:12px;padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);flex:none}
+.nx button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:15px}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cube" viewBox="0 0 64 64"><path d="M32 8 54 20 32 32 10 20z" fill="#c9a961"/><path d="M10 20 32 32v24L10 44z" fill="#86662a"/><path d="M54 20 32 32v24l22-12z" fill="#5e481d"/></symbol>
+    <symbol id="i-vein" viewBox="0 0 64 64"><path fill="currentColor" d="M26 10v30.5A9 9 0 1 0 32 49V22l20-5v17.5A9 9 0 1 0 58 43V4z"/></symbol>
+    <symbol id="i-heyo" viewBox="0 0 64 64"><path fill="currentColor" d="M10 10h44a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H28L14 58v-10h-4a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z"/></symbol>
+    <symbol id="i-login" viewBox="0 0 64 64"><path fill="currentColor" d="M32 6a13 13 0 1 1 0 26 13 13 0 0 1 0-26zM8 58c0-13 10-20 24-20s24 7 24 20z"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 64 64"><path fill="currentColor" d="M12 4h30l14 14v42H12zM40 6v14h14zM20 30h28v4H20zm0 10h28v4H20zm0 10h18v4H20z"/></symbol>
+    <symbol id="i-games" viewBox="0 0 64 64"><path fill="currentColor" d="M18 16h28c9 0 14 8 16 20s0 20-6 20c-5 0-8-8-14-8H22c-6 0-9 8-14 8-6 0-8-8-6-20s7-20 16-20zm-2 10v6h-6v6h6v6h6v-6h6v-6h-6v-6zm28 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></symbol>
+  </defs>
+</svg>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="OneCubeStudio home"><svg aria-hidden="true"><use href="#i-cube"/></svg>OneCubeStudio</a>
+  <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#account">One account</a><a href="#how">How we build</a><a class="k" href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Small apps that share one account</h1>
+    <p class="lede">OneCubeStudio is a one-person app studio in Baku. <b>Vein</b>, the music player for songs you own, is live on five platforms. <b>Heyo</b>, Notes and games come next, and they all run on one OneCube account.</p>
+    <div class="cta"><a class="btn g" href="#apps">See the apps</a><a class="btn" href="#app-vein" data-open="vein">Get Vein</a></div>
+    <div class="stats">
+      <div><b>5</b><span>platforms Vein runs on</span></div>
+      <div><b>5</b><span>apps in the plan</span></div>
+      <div><b>1</b><span>account for all of them</span></div>
+    </div>
+  </div>
+  <div class="scene" id="scene" aria-label="A cube with one app on each face. Drag to spin it, or pick a face to read about that app.">
+    <div class="floor"></div>
+    <div class="cube" id="cube"></div>
+    <p class="hint">Drag to spin. Tap a face to open it.</p>
+  </div>
+</div></section>
+
+<section class="band" id="apps"><div class="wrap">
+  <div class="hd"><h2>The apps</h2><p>One app is out, the rest are in the works. Each one stands on its own, and each one gets better with friends on the same account.</p></div>
+  <ul class="apps" id="cards"></ul>
+</div></section>
+
+<section class="band acct" id="account"><div class="wrap">
+  <div class="hd"><h2>One account, every app</h2><p>Sign in once with OneCube and your profile, friends and inbox follow you. Your friends see where you are, whichever app you have open. Try it below.</p></div>
+  <div class="demo">
+    <div class="phone" aria-label="Vein app">
+      <div class="bar"><i style="background:#9a1c2a"></i>Vein<small>Your phone</small></div>
+      <div class="np"><div class="art" aria-hidden="true"></div><div><b id="song">Night Drive</b><span>Lumen Coast</span><div class="prog"><i id="prog"></i></div></div></div>
+      <div class="ctrl">
+        <button type="button" id="skip" aria-label="Next song"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4l9 6-9 6zm10 0h3v12h-3z" fill="currentColor"/></svg></button>
+        <button type="button" id="play" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="pp" d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button>
+      </div>
+      <ul class="fr">
+        <li><div class="av" style="background:#1f63b5;--dot:var(--d2)" id="avL">L</div><div><b>Leyla</b><span id="vLeyla">Offline</span></div></li>
+      </ul>
+    </div>
+    <div class="hub"><div class="node" id="node"><svg aria-hidden="true"><use href="#i-cube"/></svg><small>OneCube account</small></div></div>
+    <div class="phone" aria-label="Heyo app">
+      <div class="bar"><i style="background:#1f63b5"></i>Heyo<small>Leyla’s phone</small></div>
+      <ul class="fr" style="margin-top:0">
+        <li class="me"><div class="av" style="background:#9a1c2a;--dot:var(--d1)" id="avY">Y</div><div><b>You</b><span id="hYou">Offline</span></div></li>
+        <li><div class="av" style="background:#17706b;--dot:#3fb8b0">A</div><div><b>Aydan</b><span>Online</span></div></li>
+      </ul>
+      <div class="room"><button type="button" id="room" aria-pressed="false">Leyla joins a voice room</button></div>
+    </div>
+  </div>
+  <p class="log" id="log" aria-live="polite">Press play in Vein and watch Heyo.</p>
+  <p class="note">A demo with made-up people and songs. Shared status arrives with the OneCube account.</p>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <div class="hd"><h2>How we build</h2><p>One person runs the product end to end. AI writes the code. Nothing ships until it has been tested on real devices.</p></div>
+  <ol class="steps">
+    <li><span class="who">Samir</span><h3>Decide</h3><p>What the app does, who it is for, and what stays out.</p></li>
+    <li><span class="who">Samir</span><h3>Spec</h3><p>Flows, rules and edge cases written down before any code.</p></li>
+    <li class="ai"><span class="who">AI</span><h3>Build</h3><p>The code, the tests and the store builds, for every platform at once.</p></li>
+    <li><span class="who">Samir</span><h3>Test and ship</h3><p>Every change checked by hand, then released to the stores.</p></li>
+  </ol>
+  <div class="byme"><p>OneCubeStudio is run by Samir Abilhasanli, a service designer and product owner. His day job is designing government services for myGov.</p><a class="btn" href="https://samirabilhasanli.cv">Meet Samir</a></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Say hello</h2>
+  <p class="soft" style="max-width:46ch;margin-top:16px;font-size:18px">Questions about the apps, ideas, or a project you want built the same way. Write to Samir.</p>
+  <div class="row">
+    <details class="mail">
+      <summary class="btn g" aria-label="Email options for samir@onecubestudio.com">samir@onecubestudio.com<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="menu"><a href="mailto:samir@onecubestudio.com">Send email</a><button type="button" data-copy>Copy address</button></div>
+    </details>
+    <a class="btn" href="https://veinmusic.app">veinmusic.app</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 OneCubeStudio · Baku</span><a href="https://veinmusic.app">Vein</a><a href="https://samirabilhasanli.cv">Samir Abilhasanli</a><a class="sp" href="#top">Back to top</a></div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+  <div class="sh" id="shH"><button class="x" type="button" id="shX" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="tag" id="shS"></span><h2 id="shT"></h2><p id="shL"></p><svg class="ic" aria-hidden="true"><use id="shI" href="#i-vein"/></svg></div>
+  <div class="sb" id="shB"></div>
+  <div class="nx"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
+</aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const A=[
+ {id:'vein',name:'Vein',st:'Live',c:'#9a1c2a',line:'The music player for songs you already own.',
+  plats:['Android','iPhone','Windows','Linux','Web'],
+  what:'Vein plays the music files you own, with radio, podcasts, synced lyrics and rooms to listen together with friends. Your library needs no account. Sign in with Google to back up to Drive, add friends and open listen-together rooms.',
+  pts:['Synced lyrics and a lyrics editor','Listen together rooms with friends','Radio and podcasts','Drive copy and backups when you sign in'],
+  links:[['Android','Google Play','https://play.google.com/store/apps/details?id=abyssal.works.vein'],['iPhone and iPad','App Store','https://apps.apple.com/app/id6828825988'],['Windows','veinmusic.app','https://veinmusic.app'],['Linux','veinmusic.app','https://veinmusic.app'],['Web','web.veinmusic.app','https://web.veinmusic.app'],['Mac','Coming next','']]},
+ {id:'heyo',name:'Heyo',st:'In the works',c:'#1f63b5',line:'Chat with friends, end to end encrypted.',
+  plats:['iPhone','Android'],
+  what:'Heyo is the home for every conversation across OneCubeStudio. Messages and private rooms are end to end encrypted, using audited libraries only. Voice rooms come in the first version.',
+  pts:['Encrypted direct messages and private rooms','Voice rooms','See when friends are listening in Vein','Later: watch and listen together in a room'],
+  links:[['iPhone and Android','First version in the works','']]},
+ {id:'login',name:'OneCube login',st:'In the works',c:'#86662a',line:'One sign-in for every app.',
+  plats:['Every app'],
+  what:'One account carries your profile, handle, friends and inbox into every OneCubeStudio app. Vein moves onto it first, then Heyo launches on it.',
+  pts:['One handle and profile everywhere','One friends list and block list','Status that shows which app you are in','Your data can be exported any time'],
+  links:[['Vein','Moves onto it first','']]},
+ {id:'notes',name:'OneCube Notes',st:'Idea',c:'#17706b',line:'Private notes on anything in the apps.',
+  plats:['Idea'],
+  what:'Attach a private, encrypted note to a song in Vein or a friend in Heyo. A Notes app gathers all of them in one place. Only you can read them.',
+  pts:['Notes on songs, friends and rooms','Encrypted, so the server can’t read them','Search happens on your device'],
+  links:[['Not started','An idea for later','']]},
+ {id:'games',name:'Games',st:'Later',c:'#b4561a',line:'Small games you can play offline.',
+  plats:['Later'],
+  what:'Small offline games, no chat inside. Sign in with OneCube if you like, and friends can see what you are playing.',
+  pts:['Offline first','Optional OneCube sign-in','“Playing” status for friends'],
+  links:[['Not started','Coming after Heyo','']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* cards */
+$('#cards').innerHTML=A.map(a=>`<li><button type="button" class="card c-${a.id}" data-open="${a.id}"><div class="top"><span class="tag">${a.st}</span><svg aria-hidden="true"><use href="#i-${a.id}"/></svg></div><div class="bd"><h3>${a.name}</h3><p>${a.line}</p><div class="plats">${a.plats.map(p=>`<span>${p}</span>`).join('')}</div><span class="more">Read more</span></div></button></li>`).join('');
+
+/* cube */
+const F=[['vein','rotateY(0deg)'],['heyo','rotateY(90deg)'],['notes','rotateY(180deg)'],['games','rotateY(-90deg)'],['login','rotateX(90deg)'],['studio','rotateX(-90deg)']];
+const cube=$('#cube');
+cube.innerHTML=F.map(([id,t])=>{const a=A.find(x=>x.id===id);const tr=`${t} translateZ(calc(var(--s)/2))`;
+ return a?`<button type="button" class="face f-${id}" data-open="${id}" style="transform:${tr}" tabindex="-1" aria-label="${a.name}, ${a.st}"><span class="st">${a.st}</span><div><h3>${a.name}</h3><p>${a.line}</p></div><svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg></button>`
+ :`<div class="face f-studio" style="transform:${tr}"><svg aria-hidden="true"><use href="#i-cube"/></svg></div>`}).join('');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rx=-18,ry=-32,vx=0,vy=still?0:.12,drag=null,moved=0;
+const paint=()=>{cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
+const scene=$('#scene');
+scene.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;vx=vy=0;scene.classList.add('grab');scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*.45;rx=Math.max(-80,Math.min(80,rx-dy*.45));vy=dx*.45;vx=-dy*.45;paint()});
+const up=e=>{if(!drag)return;drag=null;scene.classList.remove('grab');
+ if(moved<6){scene.releasePointerCapture?.(e.pointerId);const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.face[data-open]');if(el)openApp(el.dataset.open)}};
+scene.addEventListener('pointerup',up);scene.addEventListener('pointercancel',()=>{drag=null;scene.classList.remove('grab')});
+const tick=()=>{if(!drag){ry+=vy;rx=Math.max(-80,Math.min(80,rx+vx));vx*=.94;vy=vy*.96+(still?0:.12)*.04;}paint();requestAnimationFrame(tick)};
+paint();requestAnimationFrame(tick);
+
+/* sheet */
+let cur=0,lastFocus=null;
+const sheet=$('#sheet'),veil=$('#veil');
+const openApp=(id,push=true)=>{const i=A.findIndex(a=>a.id===id);if(i<0)return;cur=i;const a=A[i];
+ if(!sheet.classList.contains('on'))lastFocus=document.activeElement;
+ $('#shH').style.setProperty('--cf',a.c);$('#shS').textContent=a.st;$('#shT').textContent=a.name;$('#shL').textContent=a.line;$('#shI').setAttribute('href','#i-'+a.id);
+ sheet.style.setProperty('--c',`var(--${a.id})`);
+ $('#shB').innerHTML=`<h4>What it is</h4><p>${esc(a.what)}</p><h4>What it does</h4><ul class="pts">${a.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h4>${a.id==='vein'?'Get it':'Where it stands'}</h4><ul class="links">${a.links.map(([b,s,u])=>u?`<li><a href="${esc(u)}"><b>${esc(b)}</b><small>${esc(s)}</small></a></li>`:`<li><span><b>${esc(b)}</b><small>${esc(s)}</small></span></li>`).join('')}</ul>`;
+ $('#shB').scrollTop=0;
+ const p=A[(i+A.length-1)%A.length],n=A[(i+1)%A.length];$('#prev').textContent='← '+p.name;$('#next').textContent=n.name+' →';
+ sheet.classList.add('on');veil.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ if(push&&location.hash!=='#app-'+id)history.replaceState(null,'','#app-'+id);
+ $('#shX').focus({preventScroll:true})};
+const close=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');veil.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ if(location.hash.startsWith('#app-'))history.replaceState(null,'','#apps');lastFocus?.focus?.({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!b.classList.contains('face')){e.preventDefault();openApp(b.dataset.open)}});
+$('#shX').onclick=close;veil.onclick=close;
+$('#prev').onclick=()=>openApp(A[(cur+A.length-1)%A.length].id);
+$('#next').onclick=()=>openApp(A[(cur+1)%A.length].id);
+document.addEventListener('keydown',e=>{if(!sheet.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();
+ if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button,a[href]')];const fi=f[0],la=f[f.length-1];if(e.shiftKey&&document.activeElement===fi){e.preventDefault();la.focus()}else if(!e.shiftKey&&document.activeElement===la){e.preventDefault();fi.focus()}}});
+const route=()=>{const m=location.hash.match(/^#app-([a-z]+)$/);if(m)openApp(m[1],false);else close()};
+addEventListener('hashchange',route);route();
+
+/* demo */
+const songs=[['Night Drive','Lumen Coast'],['Paper Moons','The Quiet Hours'],['Saltwater','Nadia Reyes']];
+let si=0,playing=false,inRoom=false,t=0;
+const root=document.documentElement;
+const ping=()=>{const n=$('#node');n.classList.remove('ping');void n.offsetWidth;n.classList.add('ping')};
+const sync=msg=>{
+ const s=songs[si];
+ const you=playing?`Listening in Vein · ${s[0]}`:'Online in Vein';
+ const ley=inRoom?'In a Heyo voice room':'Online in Heyo';
+ const hy=$('#hYou'),vl=$('#vLeyla');
+ hy.textContent=you;vl.textContent=ley;hy.classList.toggle('hot',playing);vl.classList.toggle('hot',inRoom);
+ root.style.setProperty('--d1',playing?'#e05561':'#3fb8b0');root.style.setProperty('--d2',inRoom?'#5aa2f0':'#3fb8b0');
+ $('#song').textContent=s[0];$('#song').nextSibling.textContent=s[1];
+ if(msg){$('#log').innerHTML=msg;ping()}};
+$('#play').onclick=()=>{playing=!playing;$('#play').classList.toggle('on',playing);$('#play').setAttribute('aria-pressed',playing);$('#play').setAttribute('aria-label',playing?'Pause':'Play');
+ $('#pp').setAttribute('d',playing?'M5 3h3.5v14H5zm6.5 0H15v14h-3.5z':'M5 3l12 7-12 7z');
+ sync(playing?`You pressed play in Vein. <b>Leyla sees it in Heyo</b>, on another phone.`:'You paused. Heyo now shows you as online in Vein.')};
+$('#skip').onclick=()=>{si=(si+1)%songs.length;t=0;sync(playing?`New song. <b>Heyo updates too.</b>`:'Next song is ready. Press play.')};
+$('#room').onclick=()=>{inRoom=!inRoom;$('#room').classList.toggle('on',inRoom);$('#room').setAttribute('aria-pressed',inRoom);$('#room').textContent=inRoom?'Leyla leaves the room':'Leyla joins a voice room';
+ sync(inRoom?`Leyla joined a voice room in Heyo. <b>You see it in Vein.</b>`:'Leyla left the room. Vein shows her online in Heyo.')};
+setInterval(()=>{if(!playing)return;t=(t+1)%100;$('#prog').style.width=t+'%';if(t===0){si=(si+1)%songs.length;sync()}},300);
+sync();
+
+/* email */
+const mail=$('.mail');
+document.addEventListener('click',e=>{if(mail.open&&!mail.contains(e.target))mail.open=false});
+$('[data-copy]').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('samir@onecubestudio.com');b.textContent='Copied';b.classList.add('done')}catch(_){b.textContent='Copy failed, select the address'}setTimeout(()=>{b.textContent='Copy address';b.classList.remove('done');mail.open=false},1600)};
+}
+</script>
+</body>
+</html>
