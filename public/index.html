@@ -133,35 +133,57 @@ nav a:hover{color:var(--ink);background:var(--tint)}
 .mob{display:none}
 @media(max-width:760px){.nt{display:none}.mob{display:block;margin-bottom:28px}.mob.z{margin:24px 0 0}.mob.z p{color:var(--soft);font-size:16px}}
 
-/* presence */
+/* presence: two phones */
 .acct{background:var(--panel);border-block:1px solid var(--line)}
-.pres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:start}
-@media(max-width:860px){.pres{grid-template-columns:minmax(0,1fr)}}
-.acts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.acts button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px 10px 10px;border-radius:16px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-align:left;font-weight:600;font-size:16px;line-height:1.25;transition:border-color .2s,background .2s}
-.acts button:hover{border-color:var(--c)}
-.acts i{width:40px;height:40px;border-radius:11px;background:var(--cf);flex:none;display:grid;place-items:center;color:#fff}
-.acts i svg{width:22px;height:22px}
-.acts small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
-.acts button[aria-pressed=true]{background:var(--cf);border-color:var(--cf);color:#fff}
-.acts button[aria-pressed=true] small{color:rgba(255,255,255,.8)}
-.acts button[aria-pressed=true] i{background:rgba(0,0,0,.22)}
-.view{background:#130E22;color:#ede9ff;border-radius:28px;padding:clamp(22px,3.4vw,40px);position:relative;overflow:hidden;--dot:#8f8aa6}
-.view .who{font-size:14px;font-weight:600;color:#a79fd0;display:flex;align-items:center;gap:10px}
-.view .who svg{width:22px;height:22px}
-.row{display:flex;align-items:center;gap:18px;margin-top:26px}
-.row .av{position:relative;width:clamp(56px,7vw,76px);aspect-ratio:1;border-radius:50%;background:#7C5CFF;display:grid;place-items:center;font:800 clamp(22px,2.6vw,30px) var(--fd);color:#fff;flex:none}
-.row .av::after{content:"";position:absolute;right:0;bottom:0;width:28%;height:28%;border-radius:50%;background:var(--dot);border:3px solid #130E22;transition:background .3s}
-.row b{display:block;font:800 clamp(22px,2.4vw,28px)/1.1 var(--fd)}
-.stline{display:block;font:700 clamp(20px,2.6vw,32px)/1.2 var(--fd);margin-top:6px;color:#fff;min-height:1.2em}
-.stline.flip{animation:flip .5s var(--out)}
-@keyframes flip{from{opacity:0;transform:translateY(8px)}}
-.seen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#a79fd0}
-.seen span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(255,255,255,.07);color:#ede9ff}
-.seen span i{width:16px;height:16px;border-radius:5px;background:var(--cf)}
-.vlog{margin:18px 0 0;font-size:15px;color:#cfc8f0;min-height:3em}
-.vlog b{color:#fff}
-.pres .note{font-size:14px;color:var(--soft);margin-top:18px}
+.pres-h{text-align:center;max-width:44rem;margin:0 auto}
+.pres-h .sec-h,.pres-h .sec-p{margin-inline:auto}
+.phones{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,3vw,40px);max-width:820px;margin:clamp(32px,5vw,56px) auto 0}
+.ph{justify-self:center;width:min(100%,250px)}
+.ph>small{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:12px}
+.frame{aspect-ratio:9/17.5;border-radius:clamp(22px,13cqw,40px);background:#08060d;padding:clamp(5px,3cqw,9px);box-shadow:0 0 0 1px #2b2540,0 30px 60px -30px rgba(0,0,0,.6);container-type:inline-size}
+.ph{container-type:inline-size}
+.scr{position:relative;height:100%;border-radius:clamp(17px,11cqw,32px);overflow:hidden;color:#fff;font-size:5cqw;display:flex;flex-direction:column}
+.stb{display:flex;justify-content:space-between;padding:4cqw 7cqw 0;font-size:4.2cqw;font-weight:600;opacity:.85}
+.mine{background:radial-gradient(120% 70% at 30% 0,#3a2a7a,#130E22 70%)}
+.mine .hi{padding:7cqw 7cqw 0;font:800 7.5cqw/1.1 var(--fd)}
+.mine .hi small{display:block;font:500 4.2cqw var(--fb,inherit);color:#b9b0e0;margin-top:1.5cqw}
+.apps{list-style:none;margin:0;padding:7cqw;display:grid;grid-template-columns:1fr 1fr;gap:6cqw 5cqw}
+.apps button{display:flex;flex-direction:column;align-items:center;gap:2.4cqw;width:100%;padding:0;border:0;background:none;color:#fff;cursor:pointer;font-size:4.2cqw;font-weight:600}
+.apps i{display:grid;place-items:center;width:64%;height:auto;flex:none;aspect-ratio:1;border-radius:24%;background:var(--cf);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .2s var(--out),box-shadow .2s}
+.apps svg{width:42%;height:auto;aspect-ratio:1}
+.apps button:hover i{transform:translateY(-2px)}
+.apps button[aria-pressed=true] i{box-shadow:0 0 0 1.4cqw #130E22,0 0 0 2.4cqw #fff}
+.apps button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+.now{margin:auto 5cqw 5cqw;padding:4cqw;border-radius:6cqw;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:3cqw;min-height:16cqw;font-size:4.2cqw;line-height:1.3}
+.now i{width:9cqw;height:9cqw;border-radius:2.6cqw;background:var(--cf,#3b335a);flex:none}
+.now b{display:block;font-size:4.6cqw}
+.leyla{background:#0d1524}
+.leyla .bar{padding:5cqw 7cqw 3cqw;display:flex;align-items:center;gap:3cqw;font:800 7cqw var(--fd)}
+.leyla .bar svg{width:8cqw;height:8cqw;color:#5aa2f0}
+.leyla .lbl{padding:0 7cqw;font-size:3.8cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7f95b8}
+.fr{list-style:none;margin:2cqw 0 0;padding:0 3cqw}
+.fr li{display:flex;align-items:center;gap:3.5cqw;padding:3.4cqw 4cqw;border-radius:5cqw;transition:background .4s}
+.fr li.lit{background:rgba(90,162,240,.16)}
+.fr .av{position:relative;width:12cqw;height:12cqw;border-radius:50%;display:grid;place-items:center;font:800 5cqw var(--fd);flex:none}
+.fr .av::after{content:"";position:absolute;right:-.4cqw;bottom:-.4cqw;width:3.8cqw;height:3.8cqw;border-radius:50%;background:var(--dot,#6b7790);border:.9cqw solid #0d1524;transition:background .3s}
+.fr b{display:block;font-size:4.6cqw}
+.fr span{display:block;font-size:3.9cqw;color:#a9b6cc;min-height:1.3em}
+.fr .flip{animation:flip .5s var(--out)}
+@keyframes flip{from{opacity:0;transform:translateY(6px)}}
+.fr em{margin-left:auto;font-style:normal;font-size:3.6cqw;font-weight:700;padding:1.6cqw 3cqw;border-radius:99px;background:#fff;color:#0d1524;white-space:nowrap}
+.fr em[hidden]{display:none}
+.toast{position:absolute;left:4cqw;right:4cqw;top:4cqw;padding:3.4cqw 4cqw;border-radius:5cqw;background:rgba(240,244,255,.96);color:#0d1524;font-size:3.9cqw;line-height:1.3;display:flex;gap:3cqw;align-items:center;transform:translateY(-130%);transition:transform .45s var(--out);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.toast.on{transform:none}
+.toast i{width:8cqw;height:8cqw;border-radius:2.4cqw;background:var(--cf,#1f63b5);flex:none}
+.link{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--soft);font-size:13px;font-weight:600;text-align:center}
+.link svg{width:34px;height:34px}
+.wire{position:relative;width:clamp(28px,8vw,110px);height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}
+.wire::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:0}
+.wire.go::after{animation:go .7s var(--out)}
+@keyframes go{0%{opacity:1;left:0}100%{opacity:0;left:100%}}
+@media(max-width:640px){.link span{display:none}.link svg{width:24px;height:24px}.ph>small{font-size:12px}}
+.pres-note{text-align:center;font-size:14px;color:var(--soft);margin-top:28px}
+@media(prefers-reduced-motion:reduce){.toast,.fr li,.apps i{transition:none}.wire.go::after,.fr .flip{animation:none}}
 
 /* closing band */
 .contact{background:#000;color:#ededed;--soft:#a3a3a3;--line:#2c2c2c;--panel:#0e0e0e;--tint:#1a1a1a;--gold:#a996ff;--ink:#ededed;--bg:#000}
@@ -264,21 +286,33 @@ footer .sp{margin-left:auto}
   <div class="mob z"><p>This is the cube from the top of the page, opened up. Tap a face to read about that app. The studio face goes to the next app we plan.</p></div>
 </div></section>
 
-<section class="band acct" id="account"><div class="wrap pres">
-  <div>
+<section class="band acct" id="account"><div class="wrap">
+  <div class="pres-h">
     <h2 class="sec-h">Your friends see where you are</h2>
-    <p class="sec-p">Sign in once and your status follows you from app to app. Pick something to do, and watch what Leyla sees on her phone.</p>
-    <ul class="acts" id="acts" aria-label="Things to do"></ul>
+    <p class="sec-p">Sign in once and your status follows you from app to app. Tap an app on your phone and watch Leyla’s phone.</p>
   </div>
-  <div>
-    <div class="view" aria-live="polite">
-      <div class="who"><svg aria-hidden="true"><use href="#i-cube"/></svg>On Leyla’s phone</div>
-      <div class="row"><div class="av" aria-hidden="true">Y</div><div><b>You</b><span class="stline" id="stl">Offline</span></div></div>
-      <p class="vlog" id="vlog">Nothing yet. Pick something on the left.</p>
-      <div class="seen" id="seen">Same line in</div>
-    </div>
-    <p class="note">A demo with made-up people. Shared status comes with the OneCube account.</p>
+  <div class="phones">
+    <div class="ph"><small>Your phone</small><div class="frame"><div class="scr mine">
+      <div class="stb" aria-hidden="true"><span>9:41</span><span>OneCube</span></div>
+      <div class="hi">Hi, you<small>Signed in once, for every app</small></div>
+      <ul class="apps" id="acts" aria-label="Apps on your phone"></ul>
+      <div class="now" id="now" aria-live="polite"><i aria-hidden="true"></i><span><b>Nothing open</b>Tap an app above</span></div>
+    </div></div></div>
+    <div class="link" aria-hidden="true"><svg><use href="#i-cube"/></svg><div class="wire" id="wire"></div><span>One account</span></div>
+    <div class="ph"><small>Leyla’s phone</small><div class="frame"><div class="scr leyla">
+      <div class="stb" aria-hidden="true"><span>9:41</span><span>Heyo</span></div>
+      <div class="bar"><svg aria-hidden="true"><use href="#i-heyo"/></svg>Friends</div>
+      <div class="lbl">Online now</div>
+      <ul class="fr" aria-live="polite" aria-label="Leyla’s friends list">
+        <li id="me"><div class="av" style="background:#7C5CFF" aria-hidden="true">Y</div><div><b>You</b><span id="stl">Online</span></div><em id="join" hidden></em></li>
+        <li style="--dot:#f08a3c"><div class="av" style="background:#b4561a" aria-hidden="true">K</div><div><b>Kamran</b><span>Playing a game</span></div></li>
+        <li style="--dot:#e05561"><div class="av" style="background:#9a1c2a" aria-hidden="true">N</div><div><b>Nigar</b><span>Listening in Vein</span></div></li>
+        <li><div class="av" style="background:#3b4a66" aria-hidden="true">A</div><div><b>Aysel</b><span>Away</span></div></li>
+      </ul>
+      <div class="toast" id="toast" aria-hidden="true"><i></i><span id="toastT"></span></div>
+    </div></div></div>
   </div>
+  <p class="pres-note">A demo with made-up people. Shared status comes with the OneCube account.</p>
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap close">
@@ -475,22 +509,27 @@ const unfold=()=>{if(still){nb.style.setProperty('--p','0');return}
  nb.style.perspectiveOrigin=`${cell*1.5+dx}px ${cell*1.5+dy}px`};
 addEventListener('resize',()=>{lastT=-1;unfold()});unfold();
 
-/* presence */
+/* presence: two phones */
 const ACT=[
- {id:'vein',ic:'i-vein',t:'Play a song',s:'in Vein',st:'Listening in Vein',log:'You pressed play. <b>Leyla sees it</b> wherever she is.',dot:'#e05561'},
- {id:'heyo',ic:'i-heyo',t:'Join a voice room',s:'in Heyo',st:'In a voice room in Heyo',log:'You joined a room. <b>Leyla can tap in</b> from any app.',dot:'#5aa2f0'},
- {id:'games',ic:'i-games',t:'Start a game',s:'in Games',st:'Playing a game',log:'You started a game. <b>Leyla sees you are playing.</b>',dot:'#f08a3c'},
- {id:'notes',ic:'i-notes',t:'Write a note',s:'in Notes',st:null,log:'You wrote a note. <b>Notes are private</b>, so Leyla sees nothing new.',dot:null}];
-let on=null,base='Online';
-$('#acts').innerHTML=ACT.map(a=>`<li><button type="button" class="c-${a.id}" data-act="${a.id}" aria-pressed="false"><i><svg aria-hidden="true"><use href="#${a.ic}"/></svg></i><span>${a.t}<small>${a.s}</small></span></button></li>`).join('');
-$('#seen').insertAdjacentHTML('beforeend',['vein','heyo','notes','games'].map(id=>`<span class="c-${id}"><i></i>${esc(by(id).name)}</span>`).join(''));
-const vw=$('.view'),stl=$('#stl');
-const show=(t,dot)=>{if(stl.textContent!==t){stl.textContent=t;stl.classList.remove('flip');void stl.offsetWidth;stl.classList.add('flip')}vw.style.setProperty('--dot',dot)};
+ {id:'vein',t:'Vein',st:'Listening in Vein',now:['Playing','Night drive, from your library'],join:'Listen along',dot:'#e05561'},
+ {id:'heyo',t:'Heyo',st:'In a voice room',now:['In a voice room','Friday plans, 3 people'],join:'Join room',dot:'#5aa2f0'},
+ {id:'games',t:'Games',st:'Playing a game',now:['Playing','Level 4, offline'],join:'Say hi',dot:'#f08a3c'},
+ {id:'notes',t:'Notes',st:null,now:['Note saved','Only you can see it'],join:null,dot:null}];
+let on=null,tt=0;
+$('#acts').innerHTML=ACT.map(a=>`<li><button type="button" class="c-${a.id}" data-act="${a.id}" aria-pressed="false" aria-label="Open ${esc(by(a.id).name)}"><i><svg aria-hidden="true"><use href="#i-${a.id}"/></svg></i>${esc(a.t)}</button></li>`).join('');
+const stl=$('#stl'),me=$('#me'),join=$('#join'),nowEl=$('#now'),wire=$('#wire'),toast=$('#toast');
+const pulse=()=>{wire.classList.remove('go');void wire.offsetWidth;wire.classList.add('go')};
+const setNow=(a,t,sub)=>{nowEl.className='now'+(a?' c-'+a.id:'');nowEl.querySelector('span').innerHTML=`<b>${esc(t)}</b>${esc(sub)}`};
+const setMe=(t,dot,j)=>{if(stl.textContent!==t){stl.textContent=t;stl.classList.remove('flip');void stl.offsetWidth;stl.classList.add('flip')}
+ me.style.setProperty('--dot',dot||'#3fb8b0');join.hidden=!j;join.textContent=j||'';me.classList.remove('lit');void me.offsetWidth;me.classList.add('lit');setTimeout(()=>me.classList.remove('lit'),1400)};
+const ping=(a,t)=>{toast.className='toast on c-'+a.id;$('#toastT').innerHTML=`<b>You</b> · ${esc(t)}`;clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=ACT.find(x=>x.id===b.dataset.act);
- if(!a.st){$('#vlog').innerHTML=a.log;if(stl.textContent==='Offline')show('Online','#3fb8b0');return}
+ if(!a.st){setNow(a,...a.now);return}
  const off=on===a.id;on=off?null:a.id;
  document.querySelectorAll('[data-act]').forEach(x=>x.setAttribute('aria-pressed',x===b&&!off));
- if(off){show('Online','#3fb8b0');$('#vlog').innerHTML='You stopped. Leyla sees you as online.'}else{show(a.st,a.dot);$('#vlog').innerHTML=a.log}});
+ pulse();
+ if(off){setNow(null,'Nothing open','Tap an app above');setMe('Online',null,null)}
+ else{setNow(a,...a.now);setMe(a.st,a.dot,a.join);ping(a,a.st)}});
 
 /* email */
 const mail=$('.mail');
