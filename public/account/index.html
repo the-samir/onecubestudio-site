@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your OneCube account · OneCubeStudio</title>
+<meta name="description" content="Sign in to your OneCube account to manage your profile, what each app shares in your status, your data and your account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;700&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f0,#000);--panel:light-dark(#fbfaf8,#0e0e0e);--tint:light-dark(#ebe8e1,#161616);--ink:light-dark(#141518,#ededed);--soft:light-dark(#5b5a56,#a3a3a3);--line:light-dark(#d6d2ca,#262626);--gold:light-dark(#4f30c9,#a996ff);--on:light-dark(#fff,#000);
+--vein:light-dark(#9a1c2a,#e05561);--heyo:light-dark(#1f63b5,#5aa2f0);--danger:light-dark(#b3261e,#ff8a80);
+--fd:Overpass,system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--pad:max(5vw,16px)}
+*,::before,::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb)}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--gold)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:var(--fd);font-weight:800;margin:0;line-height:1.1}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px}
+.soft{color:var(--soft)}
+header{border-bottom:1px solid var(--line)}
+header .wrap,main,footer .wrap{max-width:760px;margin:0 auto;padding-inline:var(--pad)}
+header .wrap{display:flex;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em}
+.logo i{font-style:normal;font-weight:400;color:var(--soft)}
+.logo svg{width:28px;height:28px}
+main{padding-block:48px 80px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--gold)}
+.btn.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.d{color:var(--danger);border-color:var(--danger)}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.me{display:flex;gap:16px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;background:var(--tint);object-fit:cover;flex:none}
+.app{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.app:first-of-type{border-top:0}
+.app b{display:block}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+select,input[type=text]{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+input[type=text]{width:100%;max-width:360px}
+label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.msg{min-height:1.6em;font-size:15px;color:var(--soft);margin-top:10px}
+.msg.err{color:var(--danger)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:24px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cube" viewBox="0 0 64 64"><path d="M32 8 54 20.7 32 33.4 10 20.7z" fill="#C4B5FF"/><path d="M10 20.7 32 33.4v25.4L10 46.1z" fill="#7C5CFF"/><path d="M32 33.4 54 20.7v25.4L32 58.8z" fill="#4F30C9"/></symbol></svg>
+<header><div class="wrap"><a class="logo" href="/" aria-label="OneCubeStudio home"><svg aria-hidden="true"><use href="#i-cube"/></svg><span>OneCube<i>Studio</i></span></a></div></header>
+<main>
+  <h1>Your OneCube account</h1>
+  <p class="soft" style="margin-top:12px">One account for every OneCubeStudio app. Manage your profile, what each app shares in your status, your data and the account itself.</p>
+
+  <section class="card" id="out" hidden aria-labelledby="outH">
+    <h2 id="outH">Sign in</h2>
+    <p class="soft">Use the same sign-in you use in the apps.</p>
+    <div class="row">
+      <button class="btn g" type="button" id="google">Continue with Google</button>
+      <button class="btn" type="button" id="apple">Continue with Apple</button>
+    </div>
+    <p class="msg" id="outMsg" role="status"></p>
+  </section>
+
+  <div id="in" hidden>
+    <section class="card" aria-labelledby="pH">
+      <div class="me">
+        <img class="av" id="av" alt="" hidden>
+        <div class="av" id="avBlank" aria-hidden="true"></div>
+        <div>
+          <h2 id="pH">Profile</h2>
+          <div id="who"></div>
+          <div class="soft" id="email"></div>
+        </div>
+      </div>
+      <div id="nameBox" style="margin-top:20px">
+        <label for="name">Name</label>
+        <div class="row"><input type="text" id="name" maxlength="100" autocomplete="name"><button class="btn" type="button" id="saveName">Save name</button></div>
+        <p class="soft" style="font-size:15px;margin-top:8px">Change your @handle and picture in any app.</p>
+      </div>
+      <p class="soft" id="noProfile" hidden>No profile yet. Open Vein and set one up, then it shows here.</p>
+      <p class="msg" id="pMsg" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="sH">
+      <h2 id="sH">Activity sharing</h2>
+      <p class="soft">What each app shows in your OneCube status, for example the song you are playing. Each app also has its own share button.</p>
+      <div id="apps"></div>
+      <p class="msg" id="sMsg" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="dH">
+      <h2 id="dH">Your data</h2>
+      <p class="soft">Download everything OneCube holds for your account as one file. Each app's own data is downloaded in that app.</p>
+      <button class="btn" type="button" id="export">Download my data</button>
+      <p class="msg" id="dMsg" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="xH">
+      <h2 id="xH">Delete account</h2>
+      <p class="soft">Deletes your OneCube account: profile, @handle, friends, blocks and status. Your Vein account goes with it, as Vein signs in with this account. This can't be undone. You will be asked to sign in again first.</p>
+      <div class="row">
+        <button class="btn d" type="button" id="delete">Delete my account</button>
+        <button class="btn" type="button" id="signout">Sign out</button>
+      </div>
+      <p class="msg" id="xMsg" role="status"></p>
+    </section>
+  </div>
+  <p class="msg" id="boot" role="status">Loading…</p>
+</main>
+<footer><div class="wrap"><span>© 2026 OneCubeStudio · Baku</span><a href="/">OneCubeStudio</a><a href="https://veinmusic.app/privacy">Privacy</a></div></footer>
+
+<script type="module">
+// OneCube's public web client settings. None of these are secrets: they
+// ship in every web app that uses Firebase.
+const V = '13.5.1';
+const {initializeApp} = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+const A = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+const S = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-storage.js`);
+const Fn = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-functions.js`);
+
+const app = initializeApp({
+  apiKey: 'AIzaSyA7J24_mHY3WjgZZVxGzzAWI8_toeul25M',
+  authDomain: 'onecube-2765c.firebaseapp.com',
+  projectId: 'onecube-2765c',
+  storageBucket: 'onecube-2765c.firebasestorage.app',
+  messagingSenderId: '499883705492',
+  appId: '1:499883705492:web:b3d695e584c24eba5c6081',
+});
+const auth = A.getAuth(app);
+const db = F.getFirestore(app);
+const storage = S.getStorage(app);
+const fns = Fn.getFunctions(app, 'us-east1');
+
+const $ = (id) => document.getElementById(id);
+const say = (id, text, err = false) => { const m = $(id); m.textContent = text; m.classList.toggle('err', err); };
+
+// The apps that can share in the status. Heyo joins when it ships.
+const APPS = [
+  {key: 'vein', name: 'Vein', color: 'var(--vein)', what: 'The song you are playing, and your most listened on your profile'},
+];
+const LEVELS = [['nobody', 'Nobody'], ['friends', 'Friends'], ['everyone', 'Everyone']];
+
+const providers = {
+  google: () => new A.GoogleAuthProvider(),
+  apple: () => { const p = new A.OAuthProvider('apple.com'); p.addScope('email'); return p; },
+};
+function providerFor(user) {
+  const ids = user.providerData.map((p) => p.providerId);
+  return ids.includes('apple.com') ? providers.apple() : providers.google();
+}
+const authError = (e) => ({
+  'auth/popup-closed-by-user': 'Sign-in was closed before it finished.',
+  'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.',
+  'auth/unauthorized-domain': 'Sign-in on this site is not switched on yet. Please try again later.',
+  'auth/network-request-failed': 'No connection. Check your internet and try again.',
+}[e?.code] || 'Something went wrong. Please try again.');
+
+for (const k of ['google', 'apple']) {
+  $(k).onclick = async () => {
+    say('outMsg', '');
+    try { await A.signInWithPopup(auth, providers[k]()); }
+    catch (e) { say('outMsg', authError(e), true); }
+  };
+}
+$('signout').onclick = () => A.signOut(auth);
+
+let profile = null;
+async function loadProfile(user) {
+  const snap = await F.getDoc(F.doc(db, `users/${user.uid}/profile/public`));
+  profile = snap.exists() ? snap.data() : null;
+  const has = !!(profile && profile.handle);
+  $('nameBox').hidden = !has;
+  $('noProfile').hidden = has;
+  $('who').textContent = has ? `${profile.displayName || ''} · @${profile.handle}` : '';
+  $('name').value = profile?.displayName || '';
+  $('email').textContent = user.email || '';
+  $('av').hidden = true; $('avBlank').hidden = false;
+  try {
+    $('av').src = await S.getDownloadURL(S.ref(storage, `avatars/${user.uid}`));
+    $('av').hidden = false; $('avBlank').hidden = true;
+  } catch (_) { /* no picture yet */ }
+}
+
+$('saveName').onclick = async () => {
+  const name = $('name').value.replace(/[\r\n]+/g, ' ').trim();
+  if (!name) { say('pMsg', 'Type a name first.', true); return; }
+  try {
+    await F.updateDoc(F.doc(db, `users/${auth.currentUser.uid}/profile/public`), {displayName: name});
+    say('pMsg', 'Saved. Your apps show the new name.');
+    $('who').textContent = `${name} · @${profile.handle}`;
+  } catch (e) { say('pMsg', 'Could not save the name. Please try again.', true); }
+};
+
+let sharing = {};
+function drawApps() {
+  $('apps').innerHTML = '';
+  for (const a of APPS) {
+    const row = document.createElement('div');
+    row.className = 'app';
+    const id = `share-${a.key}`;
+    row.innerHTML = `<div><b><span class="dot" style="background:${a.color}"></span><label for="${id}" style="display:inline;color:inherit;font-size:inherit">${a.name}</label></b><span class="soft" style="font-size:15px">${a.what}</span></div>`;
+    const sel = document.createElement('select');
+    sel.id = id;
+    for (const [v, t] of LEVELS) sel.add(new Option(t, v));
+    // No entry yet: the app's own switch decides, and it starts at Nobody.
+    sel.value = sharing[a.key] || 'nobody';
+    sel.onchange = () => setSharing(a.key, sel.value);
+    row.append(sel);
+    $('apps').append(row);
+  }
+}
+async function setSharing(key, level) {
+  say('sMsg', '');
+  try {
+    await F.setDoc(F.doc(db, `users/${auth.currentUser.uid}/settings/sharing`),
+      {apps: {[key]: level}, updatedAt: F.serverTimestamp()}, {merge: true});
+    sharing[key] = level;
+    say('sMsg', 'Saved. Your apps pick it up in a few seconds.');
+  } catch (e) { say('sMsg', 'Could not save. Please try again.', true); drawApps(); }
+}
+async function loadSharing(user) {
+  try {
+    const snap = await F.getDoc(F.doc(db, `users/${user.uid}/settings/sharing`));
+    sharing = (snap.exists() && snap.data().apps) || {};
+  } catch (_) { sharing = {}; }
+  drawApps();
+}
+
+$('export').onclick = async () => {
+  $('export').disabled = true;
+  say('dMsg', 'Gathering your data…');
+  try {
+    const res = await Fn.httpsCallable(fns, 'exportMyOneCubeData')();
+    const blob = new Blob([JSON.stringify(res.data, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'onecube-data.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    say('dMsg', 'Downloaded onecube-data.json.');
+  } catch (e) {
+    say('dMsg', e?.code === 'functions/resource-exhausted'
+      ? 'You downloaded your data a few times already this hour. Try again later.'
+      : 'Could not download your data. Please try again.', true);
+  } finally { $('export').disabled = false; }
+};
+
+$('delete').onclick = async () => {
+  const user = auth.currentUser;
+  const handle = profile?.handle;
+  const typed = prompt(handle
+    ? `This deletes your OneCube and Vein accounts for good. Type your handle (${handle}) to go on.`
+    : 'This deletes your OneCube and Vein accounts for good. Type DELETE to go on.');
+  if (typed == null) return;
+  if (typed.trim().replace(/^@/, '') !== (handle || 'DELETE')) { say('xMsg', 'That did not match, so nothing was deleted.', true); return; }
+  try {
+    // A fresh sign-in proves it is really you before anything is deleted.
+    await A.reauthenticateWithPopup(user, providerFor(user));
+    await A.deleteUser(user);
+    say('xMsg', 'Your account is deleted. The apps remove the rest within a few minutes.');
+  } catch (e) { say('xMsg', authError(e), true); }
+};
+
+A.onAuthStateChanged(auth, async (user) => {
+  $('boot').hidden = true;
+  $('out').hidden = !!user;
+  $('in').hidden = !user;
+  if (!user) return;
+  await Promise.all([loadProfile(user), loadSharing(user)]);
+});
+</script>
+</body>
+</html>
