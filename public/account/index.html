@@ -175,13 +175,70 @@ const authError = (e) => ({
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
 }[e?.code] || 'Something went wrong. Please try again.');
 
-for (const k of ['google', 'apple']) {
-  $(k).onclick = async () => {
-    say('outMsg', '');
-    try { await A.signInWithPopup(auth, providers[k]()); }
-    catch (e) { say('outMsg', authError(e), true); }
-  };
+// Apple through Apple's own script (as Vein's web app does): Firebase's
+// Apple popup leaves its bare "Continue to the app" page behind Safari's
+// Apple sheet. Apple's script only runs on a domain registered on the
+// Services ID, so elsewhere (a preview) Firebase's popup stays.
+const APPLE_SERVICES_ID = 'abyssal.works.vein.signin';
+const APPLE_HOSTS = ['onecubestudio.com', 'www.onecubestudio.com'];
+const appleHere = APPLE_HOSTS.includes(location.hostname);
+let appleJs = null;
+function loadAppleJs() {
+  return appleJs ??= new Promise((ok) => {
+    const s = document.createElement('script');
+    s.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+    s.onload = () => ok(!!window.AppleID);
+    s.onerror = () => ok(false);
+    document.head.append(s);
+  });
 }
+if (appleHere) loadAppleJs();
+const randomToken = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
+  .replace(/[+/=]/g, '');
+async function sha256Hex(text) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+// Apple's window, then the credential Firebase signs in with. Null where
+// Apple's script is not to be used here.
+async function appleCredential() {
+  if (!appleHere || !(await loadAppleJs())) return null;
+  const rawNonce = randomToken();
+  const state = randomToken();
+  AppleID.auth.init({
+    clientId: APPLE_SERVICES_ID,
+    scope: 'name email',
+    // Registered on the Services ID. With usePopup Apple's page posts
+    // back to this one and never goes there.
+    redirectURI: `https://${location.hostname}/__/auth/handler`,
+    state,
+    nonce: await sha256Hex(rawNonce),
+    usePopup: true,
+  });
+  let r;
+  try { r = await AppleID.auth.signIn(); }
+  catch (e) {
+    const err = e?.error || String(e);
+    throw {code: err.includes('popup_blocked') ? 'auth/popup-blocked'
+      : /closed|cancel/.test(err) ? 'auth/popup-closed-by-user' : err};
+  }
+  if (r?.authorization?.state !== state || !r.authorization.id_token) throw {code: 'apple/mismatch'};
+  return new A.OAuthProvider('apple.com').credential({idToken: r.authorization.id_token, rawNonce});
+}
+
+$('google').onclick = async () => {
+  say('outMsg', '');
+  try { await A.signInWithPopup(auth, providers.google()); }
+  catch (e) { say('outMsg', authError(e), true); }
+};
+$('apple').onclick = async () => {
+  say('outMsg', '');
+  try {
+    const cred = await appleCredential();
+    if (cred) await A.signInWithCredential(auth, cred);
+    else await A.signInWithPopup(auth, providers.apple());
+  } catch (e) { say('outMsg', authError(e), true); }
+};
 $('signout').onclick = () => A.signOut(auth);
 
 let profile = null;
@@ -275,7 +332,10 @@ $('delete').onclick = async () => {
   if (typed.trim().replace(/^@/, '') !== (handle || 'DELETE')) { say('xMsg', 'That did not match, so nothing was deleted.', true); return; }
   try {
     // A fresh sign-in proves it is really you before anything is deleted.
-    await A.reauthenticateWithPopup(user, providerFor(user));
+    const isApple = user.providerData.some((p) => p.providerId === 'apple.com');
+    const cred = isApple ? await appleCredential() : null;
+    if (cred) await A.reauthenticateWithCredential(user, cred);
+    else await A.reauthenticateWithPopup(user, providerFor(user));
     await A.deleteUser(user);
     say('xMsg', 'Your account is deleted. The apps remove the rest within a few minutes.');
   } catch (e) { say('xMsg', authError(e), true); }
