@@ -45,12 +45,16 @@ main{padding-block:48px 80px}
 .app{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
 .app:first-of-type{border-top:0}
 .app b{display:block}
+.app select{flex:none;min-width:max-content}
+#who,#email{overflow-wrap:anywhere}
+@media (max-width:480px){.card{padding:20px}.me{align-items:flex-start}.av{width:52px;height:52px}.row .btn{flex:1 1 auto}}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 select,input[type=text]{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 input[type=text]{width:100%;max-width:360px}
 label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
 .msg{min-height:1.6em;font-size:15px;color:var(--soft);margin-top:10px}
 .msg.err{color:var(--danger)}
+.msg:empty{min-height:0;margin:0}
 [hidden]{display:none!important}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:24px}
@@ -133,7 +137,10 @@ const Fn = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-functi
 
 const app = initializeApp({
   apiKey: 'AIzaSyA7J24_mHY3WjgZZVxGzzAWI8_toeul25M',
-  authDomain: 'onecube-2765c.firebaseapp.com',
+  // Our own address where the Worker passes /__/ through, so sign-in
+  // screens name onecubestudio.com. Elsewhere (a preview) Firebase's own.
+  authDomain: /(^|\.)onecubestudio\.com$/.test(location.hostname)
+    ? location.hostname : 'onecube-2765c.firebaseapp.com',
   projectId: 'onecube-2765c',
   storageBucket: 'onecube-2765c.firebasestorage.app',
   messagingSenderId: '499883705492',
