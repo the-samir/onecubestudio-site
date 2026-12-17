@@ -49,8 +49,9 @@ main{padding-block:48px 80px}
 #who,#email{overflow-wrap:anywhere}
 @media (max-width:480px){.card{padding:20px}.me{align-items:flex-start}.av{width:52px;height:52px}.row .btn{flex:1 1 auto}}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
-select,input[type=text]{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
-input[type=text]{width:100%;max-width:360px}
+select,input[type=text],input[type=email],input[type=password]{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+input[type=text],input[type=email],input[type=password]{width:100%;max-width:360px}
+.btn.link{border-color:transparent;background:none;padding:0 8px;font-weight:500;color:var(--soft)}
 label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
 .msg{min-height:1.6em;font-size:15px;color:var(--soft);margin-top:10px}
 .msg.err{color:var(--danger)}
@@ -74,7 +75,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:24px}
       <button class="btn g" type="button" id="google">Continue with Google</button>
       <button class="btn" type="button" id="apple">Continue with Apple</button>
     </div>
+    <form id="emailForm" style="margin-top:24px" novalidate>
+      <p class="soft" style="font-size:15px">Or use your email (Proton and any other mail work).</p>
+      <label for="em">Email</label>
+      <input type="email" id="em" autocomplete="email" required style="margin-bottom:12px">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" autocomplete="current-password" minlength="8" required>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" type="submit" id="emSignIn">Sign in</button>
+        <button class="btn" type="button" id="emCreate">Create account</button>
+        <button class="btn link" type="button" id="emReset">Forgot password?</button>
+      </div>
+    </form>
     <p class="msg" id="outMsg" role="status"></p>
+  </section>
+
+  <section class="card" id="verify" hidden aria-labelledby="vH">
+    <h2 id="vH">Check your email</h2>
+    <p class="soft">We sent a link to <b id="vEmail"></b>. Open it to confirm the address, then come back and tap Continue.</p>
+    <div class="row">
+      <button class="btn g" type="button" id="vDone">Continue</button>
+      <button class="btn" type="button" id="vSend">Send the link again</button>
+      <button class="btn" type="button" id="vOut">Sign out</button>
+    </div>
+    <p class="msg" id="vMsg" role="status"></p>
   </section>
 
   <div id="in" hidden>
@@ -173,6 +197,15 @@ const authError = (e) => ({
   'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.',
   'auth/unauthorized-domain': 'Sign-in on this site is not switched on yet. Please try again later.',
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
+  'auth/invalid-credential': 'That email and password do not match.',
+  'auth/wrong-password': 'That password is not right.',
+  'auth/invalid-email': 'That email address does not look right.',
+  'auth/missing-password': 'Type a password.',
+  'auth/weak-password': 'Use at least 8 characters for the password.',
+  'auth/password-does-not-meet-requirements': 'Use at least 8 characters for the password.',
+  'auth/email-already-in-use': 'This email already has an account. Sign in, or reset the password.',
+  'auth/operation-not-allowed': 'Email sign-in is not switched on yet. Please use Google or Apple for now.',
+  'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
 }[e?.code] || 'Something went wrong. Please try again.');
 
 // Apple through Apple's own script (as Vein's web app does): Firebase's
@@ -240,6 +273,45 @@ $('apple').onclick = async () => {
   } catch (e) { say('outMsg', authError(e), true); }
 };
 $('signout').onclick = () => A.signOut(auth);
+
+// Email and password. The apps accept an email account only once its
+// address is confirmed, so a new account gets a link first.
+const isPassword = (u) => u.providerData.some((p) => p.providerId === 'password');
+const needsVerify = (u) => isPassword(u) && !u.emailVerified;
+const emailOf = () => $('em').value.trim();
+$('emailForm').onsubmit = async (ev) => {
+  ev.preventDefault();
+  say('outMsg', '');
+  try { await A.signInWithEmailAndPassword(auth, emailOf(), $('pw').value); }
+  catch (e) { say('outMsg', authError(e), true); }
+};
+$('emCreate').onclick = async () => {
+  say('outMsg', '');
+  if ($('pw').value.length < 8) { say('outMsg', 'Use at least 8 characters for the password.', true); return; }
+  try {
+    const {user} = await A.createUserWithEmailAndPassword(auth, emailOf(), $('pw').value);
+    await A.sendEmailVerification(user);
+  } catch (e) { say('outMsg', authError(e), true); }
+};
+$('emReset').onclick = async () => {
+  if (!emailOf()) { say('outMsg', 'Type your email first, then tap Forgot password.', true); return; }
+  try {
+    await A.sendPasswordResetEmail(auth, emailOf());
+    say('outMsg', 'If that email has an account, a link to set a new password is on its way.');
+  } catch (e) { say('outMsg', authError(e), true); }
+};
+$('vSend').onclick = async () => {
+  try { await A.sendEmailVerification(auth.currentUser); say('vMsg', 'Sent. Check your inbox and spam folder.'); }
+  catch (e) { say('vMsg', authError(e), true); }
+};
+$('vDone').onclick = async () => {
+  await A.reload(auth.currentUser);
+  if (auth.currentUser.emailVerified) {
+    await auth.currentUser.getIdToken(true);
+    show(auth.currentUser);
+  } else say('vMsg', 'Not confirmed yet. Open the link in the email first.', true);
+};
+$('vOut').onclick = () => A.signOut(auth);
 
 let profile = null;
 async function loadProfile(user) {
@@ -335,19 +407,27 @@ $('delete').onclick = async () => {
     const isApple = user.providerData.some((p) => p.providerId === 'apple.com');
     const cred = isApple ? await appleCredential() : null;
     if (cred) await A.reauthenticateWithCredential(user, cred);
-    else await A.reauthenticateWithPopup(user, providerFor(user));
+    else if (isPassword(user) && !user.providerData.some((p) => p.providerId !== 'password')) {
+      const pw = prompt('Type your password to confirm.');
+      if (pw == null) return;
+      await A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, pw));
+    } else await A.reauthenticateWithPopup(user, providerFor(user));
     await A.deleteUser(user);
     say('xMsg', 'Your account is deleted. The apps remove the rest within a few minutes.');
   } catch (e) { say('xMsg', authError(e), true); }
 };
 
-A.onAuthStateChanged(auth, async (user) => {
+async function show(user) {
   $('boot').hidden = true;
+  const waiting = !!user && needsVerify(user);
   $('out').hidden = !!user;
-  $('in').hidden = !user;
+  $('verify').hidden = !waiting;
+  $('in').hidden = !user || waiting;
   if (!user) return;
+  if (waiting) { $('vEmail').textContent = user.email; return; }
   await Promise.all([loadProfile(user), loadSharing(user)]);
-});
+}
+A.onAuthStateChanged(auth, show);
 </script>
 </body>
 </html>
