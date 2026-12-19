@@ -45,12 +45,17 @@ main{padding-block:48px 80px}
 .app{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
 .app:first-of-type{border-top:0}
 .app b{display:block}
+.app select{flex:none;min-width:max-content}
+#who,#email{overflow-wrap:anywhere}
+@media (max-width:480px){.card{padding:20px}.me{align-items:flex-start}.av{width:52px;height:52px}.row .btn{flex:1 1 auto}}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
-select,input[type=text]{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
-input[type=text]{width:100%;max-width:360px}
+select,input[type=text],input[type=email],input[type=password]{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+input[type=text],input[type=email],input[type=password]{width:100%;max-width:360px}
+.btn.link{border-color:transparent;background:none;padding:0 8px;font-weight:500;color:var(--soft)}
 label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
 .msg{min-height:1.6em;font-size:15px;color:var(--soft);margin-top:10px}
 .msg.err{color:var(--danger)}
+.msg:empty{min-height:0;margin:0}
 [hidden]{display:none!important}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:24px}
@@ -70,7 +75,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:24px}
       <button class="btn g" type="button" id="google">Continue with Google</button>
       <button class="btn" type="button" id="apple">Continue with Apple</button>
     </div>
+    <form id="emailForm" style="margin-top:24px" novalidate>
+      <p class="soft" style="font-size:15px">Or use your email (Proton and any other mail work).</p>
+      <label for="em">Email</label>
+      <input type="email" id="em" autocomplete="email" required style="margin-bottom:12px">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" autocomplete="current-password" minlength="8" required>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" type="submit" id="emSignIn">Sign in</button>
+        <button class="btn" type="button" id="emCreate">Create account</button>
+        <button class="btn link" type="button" id="emReset">Forgot password?</button>
+      </div>
+    </form>
     <p class="msg" id="outMsg" role="status"></p>
+  </section>
+
+  <section class="card" id="verify" hidden aria-labelledby="vH">
+    <h2 id="vH">Check your email</h2>
+    <p class="soft">We sent a link to <b id="vEmail"></b>. Open it to confirm the address, then come back and tap Continue.</p>
+    <div class="row">
+      <button class="btn g" type="button" id="vDone">Continue</button>
+      <button class="btn" type="button" id="vSend">Send the link again</button>
+      <button class="btn" type="button" id="vOut">Sign out</button>
+    </div>
+    <p class="msg" id="vMsg" role="status"></p>
   </section>
 
   <div id="in" hidden>
@@ -133,7 +161,10 @@ const Fn = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-functi
 
 const app = initializeApp({
   apiKey: 'AIzaSyA7J24_mHY3WjgZZVxGzzAWI8_toeul25M',
-  authDomain: 'onecube-2765c.firebaseapp.com',
+  // Our own address where the Worker passes /__/ through, so sign-in
+  // screens name onecubestudio.com. Elsewhere (a preview) Firebase's own.
+  authDomain: /(^|\.)onecubestudio\.com$/.test(location.hostname)
+    ? location.hostname : 'onecube-2765c.firebaseapp.com',
   projectId: 'onecube-2765c',
   storageBucket: 'onecube-2765c.firebasestorage.app',
   messagingSenderId: '499883705492',
@@ -166,16 +197,121 @@ const authError = (e) => ({
   'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.',
   'auth/unauthorized-domain': 'Sign-in on this site is not switched on yet. Please try again later.',
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
+  'auth/invalid-credential': 'That email and password do not match.',
+  'auth/wrong-password': 'That password is not right.',
+  'auth/invalid-email': 'That email address does not look right.',
+  'auth/missing-password': 'Type a password.',
+  'auth/weak-password': 'Use at least 8 characters for the password.',
+  'auth/password-does-not-meet-requirements': 'Use at least 8 characters for the password.',
+  'auth/email-already-in-use': 'This email already has an account. Sign in, or reset the password.',
+  'auth/operation-not-allowed': 'Email sign-in is not switched on yet. Please use Google or Apple for now.',
+  'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
 }[e?.code] || 'Something went wrong. Please try again.');
 
-for (const k of ['google', 'apple']) {
-  $(k).onclick = async () => {
-    say('outMsg', '');
-    try { await A.signInWithPopup(auth, providers[k]()); }
-    catch (e) { say('outMsg', authError(e), true); }
-  };
+// Apple through Apple's own script (as Vein's web app does): Firebase's
+// Apple popup leaves its bare "Continue to the app" page behind Safari's
+// Apple sheet. Apple's script only runs on a domain registered on the
+// Services ID, so elsewhere (a preview) Firebase's popup stays.
+const APPLE_SERVICES_ID = 'abyssal.works.vein.signin';
+const APPLE_HOSTS = ['onecubestudio.com', 'www.onecubestudio.com'];
+const appleHere = APPLE_HOSTS.includes(location.hostname);
+let appleJs = null;
+function loadAppleJs() {
+  return appleJs ??= new Promise((ok) => {
+    const s = document.createElement('script');
+    s.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+    s.onload = () => ok(!!window.AppleID);
+    s.onerror = () => ok(false);
+    document.head.append(s);
+  });
 }
+if (appleHere) loadAppleJs();
+const randomToken = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
+  .replace(/[+/=]/g, '');
+async function sha256Hex(text) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+// Apple's window, then the credential Firebase signs in with. Null where
+// Apple's script is not to be used here.
+async function appleCredential() {
+  if (!appleHere || !(await loadAppleJs())) return null;
+  const rawNonce = randomToken();
+  const state = randomToken();
+  AppleID.auth.init({
+    clientId: APPLE_SERVICES_ID,
+    scope: 'name email',
+    // Registered on the Services ID. With usePopup Apple's page posts
+    // back to this one and never goes there.
+    redirectURI: `https://${location.hostname}/__/auth/handler`,
+    state,
+    nonce: await sha256Hex(rawNonce),
+    usePopup: true,
+  });
+  let r;
+  try { r = await AppleID.auth.signIn(); }
+  catch (e) {
+    const err = e?.error || String(e);
+    throw {code: err.includes('popup_blocked') ? 'auth/popup-blocked'
+      : /closed|cancel/.test(err) ? 'auth/popup-closed-by-user' : err};
+  }
+  if (r?.authorization?.state !== state || !r.authorization.id_token) throw {code: 'apple/mismatch'};
+  return new A.OAuthProvider('apple.com').credential({idToken: r.authorization.id_token, rawNonce});
+}
+
+$('google').onclick = async () => {
+  say('outMsg', '');
+  try { await A.signInWithPopup(auth, providers.google()); }
+  catch (e) { say('outMsg', authError(e), true); }
+};
+$('apple').onclick = async () => {
+  say('outMsg', '');
+  try {
+    const cred = await appleCredential();
+    if (cred) await A.signInWithCredential(auth, cred);
+    else await A.signInWithPopup(auth, providers.apple());
+  } catch (e) { say('outMsg', authError(e), true); }
+};
 $('signout').onclick = () => A.signOut(auth);
+
+// Email and password. The apps accept an email account only once its
+// address is confirmed, so a new account gets a link first.
+const isPassword = (u) => u.providerData.some((p) => p.providerId === 'password');
+const needsVerify = (u) => isPassword(u) && !u.emailVerified;
+const emailOf = () => $('em').value.trim();
+$('emailForm').onsubmit = async (ev) => {
+  ev.preventDefault();
+  say('outMsg', '');
+  try { await A.signInWithEmailAndPassword(auth, emailOf(), $('pw').value); }
+  catch (e) { say('outMsg', authError(e), true); }
+};
+$('emCreate').onclick = async () => {
+  say('outMsg', '');
+  if ($('pw').value.length < 8) { say('outMsg', 'Use at least 8 characters for the password.', true); return; }
+  try {
+    const {user} = await A.createUserWithEmailAndPassword(auth, emailOf(), $('pw').value);
+    await A.sendEmailVerification(user);
+  } catch (e) { say('outMsg', authError(e), true); }
+};
+$('emReset').onclick = async () => {
+  if (!emailOf()) { say('outMsg', 'Type your email first, then tap Forgot password.', true); return; }
+  try {
+    await A.sendPasswordResetEmail(auth, emailOf());
+    say('outMsg', 'If that email has an account, a link to set a new password is on its way.');
+  } catch (e) { say('outMsg', authError(e), true); }
+};
+$('vSend').onclick = async () => {
+  try { await A.sendEmailVerification(auth.currentUser); say('vMsg', 'Sent. Check your inbox and spam folder.'); }
+  catch (e) { say('vMsg', authError(e), true); }
+};
+$('vDone').onclick = async () => {
+  await A.reload(auth.currentUser);
+  if (auth.currentUser.emailVerified) {
+    await auth.currentUser.getIdToken(true);
+    show(auth.currentUser);
+  } else say('vMsg', 'Not confirmed yet. Open the link in the email first.', true);
+};
+$('vOut').onclick = () => A.signOut(auth);
 
 let profile = null;
 async function loadProfile(user) {
@@ -268,19 +404,30 @@ $('delete').onclick = async () => {
   if (typed.trim().replace(/^@/, '') !== (handle || 'DELETE')) { say('xMsg', 'That did not match, so nothing was deleted.', true); return; }
   try {
     // A fresh sign-in proves it is really you before anything is deleted.
-    await A.reauthenticateWithPopup(user, providerFor(user));
+    const isApple = user.providerData.some((p) => p.providerId === 'apple.com');
+    const cred = isApple ? await appleCredential() : null;
+    if (cred) await A.reauthenticateWithCredential(user, cred);
+    else if (isPassword(user) && !user.providerData.some((p) => p.providerId !== 'password')) {
+      const pw = prompt('Type your password to confirm.');
+      if (pw == null) return;
+      await A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, pw));
+    } else await A.reauthenticateWithPopup(user, providerFor(user));
     await A.deleteUser(user);
     say('xMsg', 'Your account is deleted. The apps remove the rest within a few minutes.');
   } catch (e) { say('xMsg', authError(e), true); }
 };
 
-A.onAuthStateChanged(auth, async (user) => {
+async function show(user) {
   $('boot').hidden = true;
+  const waiting = !!user && needsVerify(user);
   $('out').hidden = !!user;
-  $('in').hidden = !user;
+  $('verify').hidden = !waiting;
+  $('in').hidden = !user || waiting;
   if (!user) return;
+  if (waiting) { $('vEmail').textContent = user.email; return; }
   await Promise.all([loadProfile(user), loadSharing(user)]);
-});
+}
+A.onAuthStateChanged(auth, show);
 </script>
 </body>
 </html>
