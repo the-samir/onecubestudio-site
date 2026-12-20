@@ -212,7 +212,14 @@ const authError = (e) => ({
 // Apple popup leaves its bare "Continue to the app" page behind Safari's
 // Apple sheet. Apple's script only runs on a domain registered on the
 // Services ID, so elsewhere (a preview) Firebase's popup stays.
-const APPLE_SERVICES_ID = 'abyssal.works.vein.signin';
+// com.onecubestudio.signin sits in its own OneCubeStudio group at Apple,
+// so Apple's window names OneCubeStudio, not Vein. Apple gives the same
+// user ID across the whole developer team, so it is the same OneCube
+// account as in the apps. Firebase accepts it because the project lists
+// it as an Apple app. If Firebase ever refuses it, the old Vein-group ID
+// takes over for this browser and the person taps once more.
+const APPLE_IDS = ['com.onecubestudio.signin', 'abyssal.works.vein.signin'];
+const appleIdNow = () => APPLE_IDS[sessionStorage.getItem('appleOld') ? 1 : 0];
 const APPLE_HOSTS = ['onecubestudio.com', 'www.onecubestudio.com'];
 const appleHere = APPLE_HOSTS.includes(location.hostname);
 let appleJs = null;
@@ -239,7 +246,7 @@ async function appleCredential() {
   const rawNonce = randomToken();
   const state = randomToken();
   AppleID.auth.init({
-    clientId: APPLE_SERVICES_ID,
+    clientId: appleIdNow(),
     scope: 'name email',
     // Registered on the Services ID. With usePopup Apple's page posts
     // back to this one and never goes there.
@@ -270,7 +277,12 @@ $('apple').onclick = async () => {
     const cred = await appleCredential();
     if (cred) await A.signInWithCredential(auth, cred);
     else await A.signInWithPopup(auth, providers.apple());
-  } catch (e) { say('outMsg', authError(e), true); }
+  } catch (e) {
+    if (e?.code === 'auth/invalid-credential' && !sessionStorage.getItem('appleOld')) {
+      sessionStorage.setItem('appleOld', '1');
+      say('outMsg', 'Apple sign-in needs one more try. Tap Continue with Apple again.', true);
+    } else say('outMsg', authError(e), true);
+  }
 };
 $('signout').onclick = () => A.signOut(auth);
 
