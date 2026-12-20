@@ -57,7 +57,9 @@ header .wrap{display:flex;align-items:center;gap:20px;height:64px;padding-inline
 nav{margin-left:auto;display:flex;gap:4px}
 nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;color:var(--soft)}
 nav a:hover{color:var(--ink);background:var(--tint)}
-@media(max-width:640px){nav a:not(.k){display:none}}
+nav a.acct{margin-left:6px;white-space:nowrap;color:var(--bg);background:var(--ink)}
+nav a.acct:hover{color:var(--bg);background:var(--ink);opacity:.85}
+@media(max-width:640px){nav a:not(.k):not(.acct){display:none}nav a{padding:8px 10px}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,80px)}
@@ -269,9 +271,10 @@ footer .sp{margin-left:auto}
 
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="OneCubeStudio home"><svg aria-hidden="true"><use href="#i-cube"/></svg><span>OneCube<i>Studio</i></span></a>
-  <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#account">One account</a><a class="k" href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#account">One account</a><a class="k" href="#contact">Contact</a><a class="acct" id="acct" href="/account/">Sign in</a></nav>
 </div></header>
 
+<script>try{if(localStorage.getItem('ocSignedIn'))document.getElementById('acct').textContent='Account'}catch(e){}</script>
 <main id="top">
 <section class="band"><div class="wrap hero">
   <div>

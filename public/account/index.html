@@ -435,6 +435,8 @@ async function show(user) {
   $('out').hidden = !!user;
   $('verify').hidden = !waiting;
   $('in').hidden = !user || waiting;
+  // The home page's header button says Account instead of Sign in.
+  try { user ? localStorage.setItem('ocSignedIn', '1') : localStorage.removeItem('ocSignedIn'); } catch {}
   if (!user) return;
   if (waiting) { $('vEmail').textContent = user.email; return; }
   await Promise.all([loadProfile(user), loadSharing(user)]);
