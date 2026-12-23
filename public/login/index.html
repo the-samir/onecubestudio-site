@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in with OneCube</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;700&family=Overpass:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="/login/login.css">
+</head>
+<body>
+<main>
+  <div class="logo"><img src="/favicon.svg" alt="" width="32" height="32"><span>OneCube</span></div>
+
+  <section id="boot" aria-live="polite"><p class="soft">Loading…</p></section>
+
+  <section id="broken" hidden>
+    <h1>This link doesn't work</h1>
+    <p class="soft" id="brokenWhy">Go back to the app and tap Continue with OneCube again.</p>
+  </section>
+
+  <section id="out" hidden>
+    <h1>Sign in to <span class="appName"></span></h1>
+    <p class="soft">One OneCube account works in every OneCubeStudio app. If you have used one before, sign in the same way.</p>
+    <div class="stack">
+      <button class="btn g" type="button" id="google">Continue with Google</button>
+      <button class="btn g" type="button" id="apple">Continue with Apple</button>
+      <button class="btn" type="button" id="emailOpen" aria-expanded="false" aria-controls="emailForm">Continue with email</button>
+    </div>
+    <form id="emailForm" hidden novalidate>
+      <label for="em">Email</label>
+      <input type="email" id="em" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="pw">Password</label>
+      <input type="password" id="pw" autocomplete="current-password" minlength="8" required>
+      <div class="stack">
+        <button class="btn g" type="submit" id="emSignIn">Sign in</button>
+        <button class="btn" type="button" id="emCreate">Create account</button>
+        <button class="btn link" type="button" id="emReset">Forgot password?</button>
+      </div>
+    </form>
+    <p class="msg" id="outMsg" role="status"></p>
+    <button class="btn link cancel" type="button">Cancel</button>
+  </section>
+
+  <section id="verify" hidden>
+    <h1>Check your email</h1>
+    <p class="soft">We sent a link to <b id="vEmail"></b>. Open it to confirm the address, then come back here and tap Continue.</p>
+    <div class="stack">
+      <button class="btn g" type="button" id="vDone">Continue</button>
+      <button class="btn" type="button" id="vSend">Send the link again</button>
+      <button class="btn link switch" type="button">Use another account</button>
+    </div>
+    <p class="msg" id="vMsg" role="status"></p>
+  </section>
+
+  <section id="confirm" hidden>
+    <h1>Continue to <span class="appName"></span>?</h1>
+    <div class="me">
+      <img class="av" id="av" alt="" hidden>
+      <div class="av" id="avBlank" aria-hidden="true"></div>
+      <div><b id="who"></b><span class="soft" id="mail"></span></div>
+    </div>
+    <p class="soft"><span class="appName"></span> will be signed in to this account. Only continue if you came here from <span class="appName"></span>.</p>
+    <div class="stack">
+      <button class="btn g" type="button" id="go">Continue</button>
+      <button class="btn" type="button" id="switch">Use another account</button>
+      <button class="btn link cancel" type="button">Cancel</button>
+    </div>
+    <p class="msg" id="goMsg" role="status"></p>
+  </section>
+
+  <footer><a href="https://veinmusic.app/privacy">OneCube privacy</a><a id="appPrivacy" hidden></a></footer>
+</main>
+<script type="module" src="/login/login.js"></script>
+</body>
+</html>
