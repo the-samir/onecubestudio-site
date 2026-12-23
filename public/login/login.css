@@ -1,0 +1,30 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f0,#000);--tint:light-dark(#ebe8e1,#161616);--ink:light-dark(#141518,#ededed);--soft:light-dark(#5b5a56,#a3a3a3);--line:light-dark(#d6d2ca,#262626);--panel:light-dark(#fbfaf8,#0e0e0e);--gold:light-dark(#4f30c9,#a996ff);--danger:light-dark(#b3261e,#ff8a80);
+--fd:Overpass,system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif}
+*,::before,::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{max-width:440px;min-height:100dvh;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:40px}
+h1{font:800 34px/1.1 var(--fd);margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 20px}
+.soft{color:var(--soft)}
+.stack{display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.link{border-color:transparent;background:none;font-weight:500;color:var(--soft)}
+.btn[disabled]{opacity:.5;cursor:default}
+form{margin-top:24px}
+label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.msg{font-size:15px;color:var(--soft);margin:14px 0 0}
+.msg.err{color:var(--danger)}
+.msg:empty{margin:0}
+.me{display:flex;gap:14px;align-items:center;padding:16px;margin:20px 0;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow-wrap:anywhere}
+.me b,.me .soft{display:block}
+.av{width:52px;height:52px;border-radius:50%;background:var(--tint);object-fit:cover;flex:none}
+footer{margin-top:auto;padding-top:32px;display:flex;gap:20px;font-size:14px}
+footer a{color:var(--soft);text-underline-offset:4px}
