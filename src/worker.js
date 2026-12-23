@@ -29,6 +29,11 @@ const LOGIN_HEADERS = {
   'Cache-Control': 'no-store',
 };
 
+const NO_FRAMES = {
+  'Content-Security-Policy': "frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+};
+
 // Apple answers with a form sent to a page listed on the Services ID,
 // and /account/ is one. The answer goes to the login page after a #, the
 // part of an address that browsers never send to a server. The login page
@@ -62,9 +67,10 @@ export default {
     }
     if (request.method === 'POST' && url.pathname === '/account/') return fromApple(request);
     const res = await env.ASSETS.fetch(request);
-    if (!/^\/login(\/|$)/.test(url.pathname)) return res;
     const out = new Response(res.body, res);
-    for (const [k, v] of Object.entries(LOGIN_HEADERS)) out.headers.set(k, v);
+    // The whole site shares one sign-in, so no page of it may be framed.
+    const extra = /^\/login(\/|$)/.test(url.pathname) ? LOGIN_HEADERS : NO_FRAMES;
+    for (const [k, v] of Object.entries(extra)) out.headers.set(k, v);
     return out;
   },
 };

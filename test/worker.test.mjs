@@ -14,9 +14,9 @@ test('the login page can never be framed or cached', async () => {
   }
 });
 
-test('the other pages are served as before', async () => {
+test('the other pages only refuse frames', async () => {
   for (const path of ['/', '/account/', '/loginx']) {
-    assert.strictEqual((await get(path)).headers.get('Content-Security-Policy'), null);
+    assert.strictEqual((await get(path)).headers.get('Content-Security-Policy'), "frame-ancestors 'none'");
   }
 });
 

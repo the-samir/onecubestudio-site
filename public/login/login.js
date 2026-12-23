@@ -17,6 +17,7 @@ const CLIENTS = {
   heyo: {
     name: 'Heyo',
     redirectUris: ['https://heyochat.app/signed-in'],
+    androidPackage: 'com.onecubestudio.heyo',
     privacy: 'https://heyochat.app/privacy',
   },
 };
@@ -186,6 +187,17 @@ for (const b of [$('switch'), ...document.querySelectorAll('.switch')]) b.onclic
 
 // ---- back to the app ----
 
+// On Android the way back names the app's package. Before Android 12 any
+// app may offer to open our https address, and this one can only open
+// ours. Without the app installed, the plain page shows, with no code.
+function backTo(url) {
+  const to = new URL(url);
+  if (!/Android/.test(navigator.userAgent)) { location.assign(to); return; }
+  location.assign(`intent://${to.host}${to.pathname}${to.search}#Intent;scheme=https;` +
+    `package=${req.client.androidPackage};` +
+    `S.browser_fallback_url=${encodeURIComponent(req.redirectUri)};end`);
+}
+
 $('go').onclick = async () => {
   $('go').disabled = true;
   say('goMsg', '');
@@ -197,7 +209,7 @@ $('go').onclick = async () => {
       codeChallenge: req.codeChallenge,
       codeChallengeMethod: 'S256',
     });
-    location.assign(data.redirectTo);
+    backTo(data.redirectTo);
   } catch (e) {
     if (e?.code === 'functions/permission-denied' || e?.code === 'functions/unauthenticated') {
       await A.signOut(auth);
@@ -212,7 +224,7 @@ for (const b of document.querySelectorAll('.cancel')) {
     const to = new URL(req.redirectUri);
     to.searchParams.set('error', 'access_denied');
     to.searchParams.set('state', req.state);
-    location.assign(to);
+    backTo(to);
   };
 }
 
