@@ -169,10 +169,10 @@ nav a.acct:hover{color:var(--bg);background:var(--ink);opacity:.85}
 .now{margin:auto 5cqw 5cqw;padding:4cqw;border-radius:6cqw;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:3cqw;min-height:16cqw;font-size:4.2cqw;line-height:1.3}
 .now i{width:9cqw;height:9cqw;border-radius:2.6cqw;background:var(--cf,#3b335a);flex:none}
 .now b{display:block;font-size:4.6cqw}
-.leyla{background:#0d1524}
-.leyla .bar{padding:5cqw 7cqw 3cqw;display:flex;align-items:center;gap:3cqw;font:800 7cqw var(--fd)}
-.leyla .bar svg{width:8cqw;height:8cqw;color:#5aa2f0}
-.leyla .lbl{padding:0 7cqw;font-size:3.8cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7f95b8}
+.pal{background:#0d1524}
+.pal .bar{padding:5cqw 7cqw 3cqw;display:flex;align-items:center;gap:3cqw;font:800 7cqw var(--fd)}
+.pal .bar svg{width:8cqw;height:8cqw;color:#5aa2f0}
+.pal .lbl{padding:0 7cqw;font-size:3.8cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7f95b8}
 .fr{list-style:none;margin:2cqw 0 0;padding:0 3cqw}
 .fr li{display:flex;align-items:center;gap:3.5cqw;padding:3.4cqw 4cqw;border-radius:5cqw;transition:background .4s}
 .fr li.lit{background:rgba(90,162,240,.16)}
@@ -194,9 +194,9 @@ nav a.acct:hover{color:var(--bg);background:var(--ink);opacity:.85}
 .wire.go::after{animation:go .7s var(--out)}
 @keyframes go{0%{opacity:1;left:0}100%{opacity:0;left:100%}}
 @media(max-width:640px){.link span{display:none}.link svg{width:24px;height:24px}.ph>small{font-size:12px}
- .stb{font-size:max(9px,4.2cqw)}.mine .hi{font-size:max(14px,7.5cqw)}.mine .hi small,.leyla .lbl,.fr li:nth-child(n+4){display:none}
+ .stb{font-size:max(9px,4.2cqw)}.mine .hi{font-size:max(14px,7.5cqw)}.mine .hi small,.pal .lbl,.fr li:nth-child(n+4){display:none}
  .apps button{font-size:max(10px,4.2cqw)}.now{font-size:max(10px,4.2cqw)}.now b{font-size:max(11px,4.6cqw)}
- .leyla .bar{font-size:max(14px,7cqw)}.fr b{font-size:max(11px,4.6cqw)}.fr span{font-size:max(10px,3.9cqw)}
+ .pal .bar{font-size:max(14px,7cqw)}.fr b{font-size:max(11px,4.6cqw)}.fr span{font-size:max(10px,3.9cqw)}
  .fr li{flex-wrap:wrap}.fr em{font-size:max(10px,3.6cqw);margin-left:calc(12cqw + 3.5cqw)}.toast{font-size:max(10px,3.9cqw)}}
 .pres-note{text-align:center;font-size:14px;color:var(--soft);margin-top:28px}
 @media(prefers-reduced-motion:reduce){.toast,.fr li,.apps i{transition:none}.wire.go::after,.fr .flip{animation:none}}
@@ -306,7 +306,7 @@ footer .sp{margin-left:auto}
 <section class="band acct" id="account"><div class="wrap">
   <div class="pres-h">
     <h2 class="sec-h">Your friends see where you are</h2>
-    <p class="sec-p">Sign in once and your status can follow you from app to app. Sharing is optional, and you can turn it off any time. Tap an app on your phone and watch Leyla’s phone.</p>
+    <p class="sec-p">Sign in once and your status can follow you from app to app. Sharing is optional, and you can turn it off any time. Tap an app on your phone and watch your friend’s phone.</p>
   </div>
   <div class="phones">
     <div class="ph"><small>Your phone</small><div class="frame"><div class="scr mine">
@@ -316,15 +316,15 @@ footer .sp{margin-left:auto}
       <div class="now" id="now" aria-live="polite"><i aria-hidden="true"></i><span><b>Nothing open</b>Tap an app above</span></div>
     </div></div></div>
     <div class="link" aria-hidden="true"><svg><use href="#i-cube"/></svg><div class="wire" id="wire"></div><span>One account</span></div>
-    <div class="ph"><small>Leyla’s phone</small><div class="frame"><div class="scr leyla">
+    <div class="ph"><small>Your friend’s phone</small><div class="frame"><div class="scr pal">
       <div class="stb" aria-hidden="true"><span>9:41</span><span>Heyo</span></div>
       <div class="bar"><svg aria-hidden="true"><use href="#i-heyo"/></svg>Friends</div>
       <div class="lbl">Online now</div>
-      <ul class="fr" aria-live="polite" aria-label="Leyla’s friends list">
+      <ul class="fr" aria-live="polite" aria-label="Your friend’s friends list">
         <li id="me"><div class="av" style="background:#7C5CFF" aria-hidden="true">Y</div><div><b>You</b><span id="stl">Online</span></div><em id="join" hidden></em></li>
-        <li style="--dot:#f08a3c"><div class="av" style="background:#b4561a" aria-hidden="true">K</div><div><b>Kamran</b><span>Playing a game</span></div></li>
-        <li style="--dot:#e05561"><div class="av" style="background:#9a1c2a" aria-hidden="true">N</div><div><b>Nigar</b><span>Listening in Vein</span></div></li>
-        <li><div class="av" style="background:#3b4a66" aria-hidden="true">A</div><div><b>Aysel</b><span>Away</span></div></li>
+        <li style="--dot:#f08a3c"><div class="av" style="background:#b4561a" aria-hidden="true">P</div><div><b>pixelfox</b><span>Playing a game</span></div></li>
+        <li style="--dot:#e05561"><div class="av" style="background:#9a1c2a" aria-hidden="true">N</div><div><b>nightowl</b><span>Listening in Vein</span></div></li>
+        <li><div class="av" style="background:#3b4a66" aria-hidden="true">M</div><div><b>mooncat</b><span>Away</span></div></li>
       </ul>
       <div class="toast" id="toast" aria-hidden="true"><i></i><span id="toastT"></span></div>
     </div></div></div>
