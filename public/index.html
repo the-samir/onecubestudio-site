@@ -263,7 +263,7 @@ footer .sp{margin-left:auto}
     <symbol id="art-vein" viewBox="0 0 192 192"><svg x="56" y="34" width="80" height="80" viewBox="0 0 64 64"><use href="#i-vein"/></svg><text x="96" y="156" text-anchor="middle" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="-.5">Vein</text></symbol>
     <symbol id="art-heyo" viewBox="0 0 192 192"><svg x="56" y="34" width="80" height="80" viewBox="0 0 64 64"><use href="#i-heyo"/></svg><text x="96" y="156" text-anchor="middle" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="-.5">Heyo</text></symbol>
     <symbol id="art-login" viewBox="0 0 192 192"><svg x="56" y="34" width="80" height="80" viewBox="0 0 64 64"><use href="#i-login"/></svg><text x="96" y="156" text-anchor="middle" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="-.5">OneCube</text></symbol>
-    <symbol id="art-notes" viewBox="0 0 192 192"><svg x="56" y="34" width="80" height="80" viewBox="0 0 64 64"><use href="#i-notes"/></svg><text x="96" y="156" text-anchor="middle" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="-.5">Notes</text></symbol>
+    <symbol id="art-notes" viewBox="0 0 192 192"><svg x="56" y="34" width="80" height="80" viewBox="0 0 64 64"><use href="#i-notes"/></svg><text x="96" y="156" text-anchor="middle" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="-.5">Sunpage</text></symbol>
     <symbol id="art-games" viewBox="0 0 192 192"><svg x="56" y="34" width="80" height="80" viewBox="0 0 64 64"><use href="#i-games"/></svg><text x="96" y="156" text-anchor="middle" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="-.5">Games</text></symbol>
     <symbol id="art-studio" viewBox="0 0 192 192"><svg x="46" y="46" width="100" height="100" viewBox="0 0 64 64"><use href="#i-cube"/></svg></symbol>
   </defs>
@@ -279,7 +279,7 @@ footer .sp{margin-left:auto}
 <section class="band"><div class="wrap hero">
   <div>
     <h1>Small apps that share one account</h1>
-    <p class="lede">OneCubeStudio is a one-person studio in Baku building <b>OneCube</b>, a set of small apps for music, chat, notes and play. Sign in once and your profile, friends and inbox come with you into every app.</p>
+    <p class="lede">OneCubeStudio is a one-person studio in Baku building <b>OneCube</b>, a set of small apps for music, chat, notes and play. Sign in once and your profile, friends and inbox come with you from app to app.</p>
     <div class="cta"><a class="btn g" href="#apps">See the apps</a><a class="btn" href="#account">How OneCube works</a></div>
     <ul class="eco" id="eco" aria-label="Where each app stands"></ul>
   </div>
@@ -360,26 +360,26 @@ footer .sp{margin-left:auto}
 {
 const $=s=>document.querySelector(s);
 const A=[
- {id:'login',name:'OneCube login',st:'In the works',c:'#4F30C9',line:'The heart of OneCube. One sign-in, one friends list and one inbox for every app.',
-  plats:['Every app'],
-  what:'One account carries your profile, handle, friends and inbox into every OneCubeStudio app. Vein moves onto it first, then Heyo launches on it.',
+ {id:'login',name:'OneCube login',st:'Live',c:'#4F30C9',line:'The heart of OneCube. One sign-in, one friends list and one inbox across the apps.',
+  plats:['Vein','Heyo'],
+  what:'One account carries your profile, handle, friends and inbox from one OneCubeStudio app to the next. Vein runs on it today, and Heyo uses it in its test version.',
   pts:['One handle and profile everywhere','One friends list and block list','Optional status that shows which app you are in','Your data can be exported any time'],
-  links:[['Vein','Moves onto it first','']]},
+  links:[['Your account','Sign in or manage it','/account/'],['Vein','Uses it now',''],['Heyo','Uses it in the test version','']]},
  {id:'vein',name:'Vein',st:'Live',c:'#9a1c2a',line:'The music player for songs you already own.',
   plats:['Android','iPhone','Windows','Linux','Web'],
   what:'Vein plays the music files you own, with radio, podcasts, synced lyrics and rooms to listen together with friends. Your library needs no account. Sign in with Google to back up to Drive, add friends and open listen-together rooms.',
   pts:['Synced lyrics and a lyrics editor','Listen together rooms with friends','Radio and podcasts','Drive copy and backups when you sign in'],
   links:[['Website','veinmusic.app','https://veinmusic.app'],['Android','Google Play','https://play.google.com/store/apps/details?id=abyssal.works.vein'],['iPhone and iPad','App Store','https://apps.apple.com/app/id6828825988'],['Windows','veinmusic.app','https://veinmusic.app'],['Linux','veinmusic.app','https://veinmusic.app'],['Web','web.veinmusic.app','https://web.veinmusic.app'],['Mac','Coming next','']]},
- {id:'heyo',name:'Heyo',st:'In the works',c:'#1f63b5',line:'Chat with friends, end to end encrypted.',
-  plats:['iPhone','Android'],
+ {id:'heyo',name:'Heyo',st:'In testing',c:'#1f63b5',line:'Chat with friends, end to end encrypted.',
+  plats:['Android'],
   what:'Heyo is the home for every conversation across OneCubeStudio. Messages and private rooms are end to end encrypted, using audited libraries only. Voice rooms come in the first version.',
   pts:['Encrypted direct messages and private rooms','Voice rooms','See when friends are listening in Vein','Later: watch and listen together in a room'],
-  links:[['Website','heyochat.app','https://heyochat.app'],['iPhone and Android','First version in the works','']]},
- {id:'notes',name:'OneCube Notes',st:'Idea',c:'#17706b',line:'Private notes on anything in the apps.',
-  plats:['Idea'],
-  what:'Attach a private, encrypted note to a song in Vein or a friend in Heyo. A Notes app gathers all of them in one place. Only you can read them.',
-  pts:['Notes on songs, friends and rooms','Encrypted, so the server can’t read them','Search happens on your device'],
-  links:[['Not started','An idea for later','']]},
+  links:[['Website','heyochat.app','https://heyochat.app'],['Android','In testing, join the test','https://heyochat.app/test'],['iPhone','Coming next','']]},
+ {id:'notes',name:'Sunpage',st:'In testing',c:'#17706b',line:'A diary, notes and tasks in one app.',
+  plats:['Android'],
+  what:'Sunpage keeps your day, your notes and your tasks on one page. Everything stays encrypted on your phone, and there is no account to make.',
+  pts:['Diary, notes and tasks together','Encrypted on your phone','No account needed'],
+  links:[['Website','sunpage.app','https://sunpage.app'],['Android','In testing, join the test','https://sunpage.app/test']]},
  {id:'games',name:'Games',st:'Later',c:'#b4561a',line:'Small games you can play offline.',
   plats:['Later'],
   what:'Small offline games, no chat inside. Sign in with OneCube if you like, and friends can see what you are playing if you choose to share it.',
@@ -532,7 +532,7 @@ const ACT=[
  {id:'vein',t:'Vein',st:'Listening in Vein',now:['Playing','Night drive, from your library'],join:'Listen along',dot:'#e05561'},
  {id:'heyo',t:'Heyo',st:'In a voice room',now:['In a voice room','Friday plans, 3 people'],join:'Join room',dot:'#5aa2f0'},
  {id:'games',t:'Games',st:'Playing a game',now:['Playing','Level 4, offline'],join:'Say hi',dot:'#f08a3c'},
- {id:'notes',t:'Notes',st:null,now:['Note saved','Only you can see it'],join:null,dot:null}];
+ {id:'notes',t:'Sunpage',st:null,now:['Note saved','Only you can see it'],join:null,dot:null}];
 let on=null,tt=0;
 $('#acts').innerHTML=ACT.map(a=>`<li><button type="button" class="c-${a.id}" data-act="${a.id}" aria-pressed="false" aria-label="Open ${esc(by(a.id).name)}"><i><svg aria-hidden="true"><use href="#i-${a.id}"/></svg></i>${esc(a.t)}</button></li>`).join('');
 const stl=$('#stl'),me=$('#me'),join=$('#join'),nowEl=$('#now'),wire=$('#wire'),toast=$('#toast');
