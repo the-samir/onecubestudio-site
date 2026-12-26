@@ -129,9 +129,9 @@ nav a.acct:hover{color:var(--bg);background:var(--ink);opacity:.85}
 .fc .ln{font-size:14px;line-height:1.4;margin:6px 0 0;opacity:.95;max-width:24ch}
 @container (max-width:700px){.fc .ln{display:none}.fc .st{display:none}.fc h3{font-size:clamp(11px,3cqw,16px)}}
 /* the empty sixth face */
-.fc.nx{background:#130E22;cursor:default;color:#c4b5ff}
-.fc.nx:hover{filter:none}
-.fc.nx h3{color:#fff}
+.fc.sixth{background:#130E22;cursor:default;color:#c4b5ff}
+.fc.sixth:hover{filter:none}
+.fc.sixth h3{color:#fff}
 /* glue tabs, the paper detail */
 .tab{position:absolute;left:18%;right:18%;height:2.2cqw;background:color-mix(in srgb,var(--cf) 28%,var(--bg));opacity:calc(.9 - var(--p)*3);pointer-events:none}
 .tab.up{bottom:100%;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
@@ -491,7 +491,7 @@ const by=id=>A.find(a=>a.id===id);
 const face=id=>{const a=by(id);return `<button type="button" class="fc c-${id}" data-open="${id}" aria-label="${esc(a.name)}, ${esc(a.st)}"><span class="st">${esc(a.st)}</span><svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg><h3>${esc(a.name)}</h3><p class="ln">${esc(a.line)}</p></button>`};
 $('#net').innerHTML=`<div class="hg ce">${face('login')}
  <div class="hg l"><i class="tab up"></i><i class="tab dn"></i>${face('heyo')}</div>
- <div class="hg r">${face('games')}<div class="hg b"><i class="tab up"></i><i class="tab dn"></i><div class="fc nx"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><h3>OneCubeStudio</h3><p class="ln">This face goes to the next app.</p></div></div></div>
+ <div class="hg r">${face('games')}<div class="hg b"><i class="tab up"></i><i class="tab dn"></i><div class="fc sixth"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><h3>OneCube<wbr>Studio</h3><p class="ln">This face goes to the next app.</p></div></div></div>
  <div class="hg t">${face('vein')}</div>
  <div class="hg d">${face('notes')}</div></div>`;
 const nb=$('#netbox'),net=$('#net');
