@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relabel</title>
+<meta name="description" content="A free app that fixes the titles, artists, albums and covers of your music files.">
+<link rel="canonical" href="https://onecubestudio.com/relabel/">
+<meta property="og:title" content="Relabel">
+<meta property="og:description" content="A free app that fixes the titles, artists, albums and covers of your music files.">
+<meta property="og:url" content="https://onecubestudio.com/relabel/">
+<meta property="og:image" content="https://onecubestudio.com/relabel/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;700&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f0,#000);--panel:light-dark(#fbfaf8,#0e0e0e);--tint:light-dark(#ebe8e1,#161616);--ink:light-dark(#141518,#ededed);--soft:light-dark(#5b5a56,#a3a3a3);--line:light-dark(#d6d2ca,#262626);--gold:light-dark(#4f30c9,#a996ff);--on:light-dark(#fff,#000);
+--vein:light-dark(#9a1c2a,#e05561);--heyo:light-dark(#1f63b5,#5aa2f0);--danger:light-dark(#b3261e,#ff8a80);
+--fd:Overpass,system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--pad:max(5vw,16px)}
+*,::before,::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb)}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:var(--fd);font-weight:800;margin:0;line-height:1.15}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:22px;margin:40px 0 10px}
+p,li{margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:22px}
+.soft{color:var(--soft)}
+header{border-bottom:1px solid var(--line)}
+header .wrap,main,footer .wrap{max-width:760px;margin:0 auto;padding-inline:var(--pad)}
+header .wrap{display:flex;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em}
+.logo i{font-style:normal;font-weight:400;color:var(--soft)}
+.logo svg{width:28px;height:28px}
+main{padding-block:48px 80px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:24px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cube" viewBox="0 0 64 64"><path d="M32 8 54 20.7 32 33.4 10 20.7z" fill="#C4B5FF"/><path d="M10 20.7 32 33.4v25.4L10 46.1z" fill="#7C5CFF"/><path d="M32 33.4 54 20.7v25.4L32 58.8z" fill="#4F30C9"/></symbol></svg>
+<header><div class="wrap"><a class="logo" href="/" aria-label="OneCubeStudio home"><svg aria-hidden="true"><use href="#i-cube"/></svg><span>OneCube<i>Studio</i></span></a></div></header>
+<main>
+  <img src="icon.png" width="96" height="96" alt="" style="border-radius:22px;display:block;margin-bottom:20px">
+  <h1>Relabel</h1>
+  <p style="margin-top:12px">Fix the titles, artists, albums and covers of the music files on your phone. Relabel looks a song up, shows you what would change, and saves only what you agree to.</p>
+  <p>It's free, with no ads and no account. The iPhone and Android versions are on their way to the stores.</p>
+
+  <h2>Can I undo a change?</h2>
+  <p>Yes. Open History and tap Undo. It keeps your last 50 saves and renames, with the old names and covers.</p>
+
+  <h2>Does it change the sound?</h2>
+  <p>No. Relabel writes the new names to a copy first, checks that the sound in it is the same, and only then replaces the song.</p>
+
+  <h2>My songs don't show up on iPhone</h2>
+  <p>Relabel opens the folders you choose in the Files app. Tap "Choose a folder" and pick the one your music is in. An iPhone doesn't let other apps change songs in the Music app.</p>
+
+  <h2>Songs from Apple Music or Spotify</h2>
+  <p>Those are locked by the service, so other apps can't change them. Relabel needs song files of your own.</p>
+
+  <h2>It found the wrong song, or nothing</h2>
+  <p>Fix the title and artist by hand first, then look it up again. The details come from <a href="https://musicbrainz.org">MusicBrainz</a> and the covers from the <a href="https://coverartarchive.org">Cover Art Archive</a>, which people fill in together. A missing album can be added there.</p>
+
+  <h2>Help and ideas</h2>
+  <p>Email me at <a href="mailto:samir@onecubestudio.com">samir@onecubestudio.com</a>. I read it myself.</p>
+</main>
+<footer><div class="wrap"><span>© 2026 OneCubeStudio · Baku</span><a href="/">OneCubeStudio</a><a href="/relabel/privacy/">Privacy</a></div></footer>
+</body>
+</html>
