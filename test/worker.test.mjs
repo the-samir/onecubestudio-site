@@ -31,3 +31,37 @@ test('an odd form still ends on the login page', async () => {
   const r = await get('/account/', {method: 'POST', body: 'x', headers: {'Content-Type': 'text/plain'}});
   assert.strictEqual(r.headers.get('Location'), '/login/#apple=1');
 });
+
+test('http and www go to the one https address, path and query kept', async () => {
+  for (const from of ['http://onecubestudio.com', 'http://www.onecubestudio.com', 'https://www.onecubestudio.com']) {
+    const r = await worker.fetch(new Request(`${from}/login/?client_id=heyo&state=a~b`), env);
+    assert.strictEqual(r.status, 301);
+    assert.strictEqual(r.headers.get('Location'), 'https://onecubestudio.com/login/?client_id=heyo&state=a~b');
+  }
+});
+
+test('browsers remember https for this host only', async () => {
+  for (const init of [undefined, {method: 'POST', body: new URLSearchParams({state: 'st'})}]) {
+    assert.strictEqual((await get('/account/', init)).headers.get('Strict-Transport-Security'), 'max-age=86400');
+  }
+});
+
+test("Firebase's pages pass through, without its year-long rule for every subdomain", async (t) => {
+  let asked;
+  t.mock.method(globalThis, 'fetch', async (r) => {
+    asked = r.url;
+    return new Response('handler', {headers: {
+      'Strict-Transport-Security': 'max-age=31556926; includeSubDomains; preload', 'X-Kept': '1'}});
+  });
+  const r = await get('/__/auth/handler?a=1');
+  assert.strictEqual(asked, 'https://onecube-2765c.firebaseapp.com/__/auth/handler?a=1');
+  assert.strictEqual(await r.text(), 'handler');
+  assert.strictEqual(r.headers.get('X-Kept'), '1');
+  assert.strictEqual(r.headers.get('Strict-Transport-Security'), 'max-age=86400');
+});
+
+test('a local run stays on http', async () => {
+  const r = await worker.fetch(new Request('http://localhost:8787/login/'), env);
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(r.headers.get('Strict-Transport-Security'), null);
+});
