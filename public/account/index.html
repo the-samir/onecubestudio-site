@@ -137,7 +137,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:24px}
 
     <section class="card" aria-labelledby="xH">
       <h2 id="xH">Delete account</h2>
-      <p class="soft">Deletes your OneCube account: profile, @handle, friends, blocks and status. Your Vein account goes with it, as Vein signs in with this account. This can't be undone. You will be asked to sign in again first.</p>
+      <p class="soft">Deletes your OneCube account: profile, @handle, friends, blocks and status. Your Vein account goes with it, as Vein signs in with this account. Songs Vein saved in your Google Drive stay there. This can't be undone. You will be asked to sign in again first.</p>
       <div class="row">
         <button class="btn d" type="button" id="delete">Delete my account</button>
         <button class="btn" type="button" id="signout">Sign out</button>
@@ -205,6 +205,8 @@ const authError = (e) => ({
   'auth/password-does-not-meet-requirements': 'Use at least 8 characters for the password.',
   'auth/email-already-in-use': 'This email already has an account. Sign in, or reset the password.',
   'auth/operation-not-allowed': 'Email sign-in is not switched on yet. Please use Google or Apple for now.',
+  'auth/user-mismatch': 'That was a different account. Sign in with the one you see here.',
+  'auth/user-disabled': 'This account is switched off.',
   'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
 }[e?.code] || 'Something went wrong. Please try again.');
 
@@ -317,27 +319,45 @@ $('vSend').onclick = async () => {
   catch (e) { say('vMsg', authError(e), true); }
 };
 $('vDone').onclick = async () => {
-  await A.reload(auth.currentUser);
-  if (auth.currentUser.emailVerified) {
+  try {
+    await A.reload(auth.currentUser);
+    if (!auth.currentUser.emailVerified) { say('vMsg', 'Not confirmed yet. Open the link in the email first.', true); return; }
     await auth.currentUser.getIdToken(true);
-    show(auth.currentUser);
-  } else say('vMsg', 'Not confirmed yet. Open the link in the email first.', true);
+    await show(auth.currentUser);
+  } catch (e) { say('vMsg', authError(e), true); }
 };
 $('vOut').onclick = () => A.signOut(auth);
 
+// Somebody else may have signed in while an answer was on its way.
+const stillIn = (user) => auth.currentUser?.uid === user.uid;
+
 let profile = null;
 async function loadProfile(user) {
-  const snap = await F.getDoc(F.doc(db, `users/${user.uid}/profile/public`));
+  // Nothing of the account before this one stays on the page.
+  profile = null;
+  $('nameBox').hidden = true;
+  $('noProfile').hidden = true;
+  $('who').textContent = '';
+  $('email').textContent = user.email || '';
+  $('av').hidden = true; $('avBlank').hidden = false;
+  say('pMsg', '');
+  let snap;
+  try { snap = await F.getDoc(F.doc(db, `users/${user.uid}/profile/public`)); }
+  catch (e) {
+    if (stillIn(user)) say('pMsg', 'Could not load your profile. Check your internet and reload the page.', true);
+    return;
+  }
+  if (!stillIn(user)) return;
   profile = snap.exists() ? snap.data() : null;
   const has = !!(profile && profile.handle);
   $('nameBox').hidden = !has;
   $('noProfile').hidden = has;
   $('who').textContent = has ? `${profile.displayName || ''} · @${profile.handle}` : '';
   $('name').value = profile?.displayName || '';
-  $('email').textContent = user.email || '';
-  $('av').hidden = true; $('avBlank').hidden = false;
   try {
-    $('av').src = await S.getDownloadURL(S.ref(storage, `avatars/${user.uid}`));
+    const src = await S.getDownloadURL(S.ref(storage, `avatars/${user.uid}`));
+    if (!stillIn(user)) return;
+    $('av').src = src;
     $('av').hidden = false; $('avBlank').hidden = true;
   } catch (_) { /* no picture yet */ }
 }
@@ -380,10 +400,19 @@ async function setSharing(key, level) {
   } catch (e) { say('sMsg', 'Could not save. Please try again.', true); drawApps(); }
 }
 async function loadSharing(user) {
+  sharing = {};
+  $('apps').innerHTML = '';
+  say('sMsg', '');
   try {
     const snap = await F.getDoc(F.doc(db, `users/${user.uid}/settings/sharing`));
+    if (!stillIn(user)) return;
     sharing = (snap.exists() && snap.data().apps) || {};
-  } catch (_) { sharing = {}; }
+  } catch (_) {
+    // Without an answer the choices stay away: they would say "Nobody"
+    // to somebody who shares with everyone.
+    if (stillIn(user)) say('sMsg', 'Could not load what you share. Check your internet and reload the page.', true);
+    return;
+  }
   drawApps();
 }
 
@@ -397,7 +426,8 @@ $('export').onclick = async () => {
     a.href = URL.createObjectURL(blob);
     a.download = 'onecube-data.json';
     a.click();
-    URL.revokeObjectURL(a.href);
+    // Not at once: Safari may not have started reading it.
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     say('dMsg', 'Downloaded onecube-data.json.');
   } catch (e) {
     say('dMsg', e?.code === 'functions/resource-exhausted'
@@ -414,10 +444,12 @@ $('delete').onclick = async () => {
     : 'This deletes your OneCube and Vein accounts for good. Type DELETE to go on.');
   if (typed == null) return;
   if (typed.trim().replace(/^@/, '') !== (handle || 'DELETE')) { say('xMsg', 'That did not match, so nothing was deleted.', true); return; }
+  let usedApple = false;
   try {
     // A fresh sign-in proves it is really you before anything is deleted.
     const isApple = user.providerData.some((p) => p.providerId === 'apple.com');
     const cred = isApple ? await appleCredential() : null;
+    usedApple = !!cred;
     if (cred) await A.reauthenticateWithCredential(user, cred);
     else if (isPassword(user) && !user.providerData.some((p) => p.providerId !== 'password')) {
       const pw = prompt('Type your password to confirm.');
@@ -425,8 +457,14 @@ $('delete').onclick = async () => {
       await A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, pw));
     } else await A.reauthenticateWithPopup(user, providerFor(user));
     await A.deleteUser(user);
-    say('xMsg', 'Your account is deleted. The apps remove the rest within a few minutes.');
-  } catch (e) { say('xMsg', authError(e), true); }
+    // Said on the sign-in card: this one is gone with the account.
+    say('outMsg', 'Your account is deleted. The apps remove the rest within a few minutes.');
+  } catch (e) {
+    if (usedApple && e?.code === 'auth/invalid-credential' && !sessionStorage.getItem('appleOld')) {
+      sessionStorage.setItem('appleOld', '1');
+      say('xMsg', 'Apple sign-in needs one more try. Tap Delete my account again.', true);
+    } else say('xMsg', authError(e), true);
+  }
 };
 
 async function show(user) {
@@ -437,7 +475,9 @@ async function show(user) {
   $('in').hidden = !user || waiting;
   // The home page's header button says Account instead of Sign in.
   try { user ? localStorage.setItem('ocSignedIn', '1') : localStorage.removeItem('ocSignedIn'); } catch {}
-  if (!user) return;
+  // Not left in the box for whoever uses this computer next.
+  $('pw').value = '';
+  if (!user) { profile = null; return; }
   if (waiting) { $('vEmail').textContent = user.email; return; }
   await Promise.all([loadProfile(user), loadSharing(user)]);
 }

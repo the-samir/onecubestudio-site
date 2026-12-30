@@ -229,6 +229,8 @@ for (const b of document.querySelectorAll('.cancel')) {
 }
 
 async function show(user) {
+  // Not left in the box for whoever uses this phone next.
+  $('pw').value = '';
   if (!user) { only('out'); return; }
   if (needsVerify(user)) { $('vEmail').textContent = user.email; only('verify'); return; }
   $('who').textContent = user.displayName || user.email || 'Your OneCube account';
